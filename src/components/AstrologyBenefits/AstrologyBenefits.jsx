@@ -7,20 +7,69 @@ import {
   GraduationCap,
   Users,
   Building2,
-  Sparkles
+  Sparkles,
+  ArrowUpRight
 } from 'lucide-react';
 
 import './AstrologyBenefits.css';
 
 const benefits = [
-  { icon: BriefcaseBusiness, title: 'करियर' },
-  { icon: Heart, title: 'विवाह एवं प्रेम' },
-  { icon: Wallet, title: 'धन एवं समृद्धि' },
-  { icon: HeartPulse, title: 'स्वास्थ्य' },
-  { icon: GraduationCap, title: 'शिक्षा' },
-  { icon: Users, title: 'परिवार एवं संबंध' },
-  { icon: Building2, title: 'व्यवसाय' },
-  { icon: Sparkles, title: 'आध्यात्मिक मार्गदर्शन' }
+  {
+    icon: BriefcaseBusiness,
+    title: 'करियर',
+    description: 'करियर की दिशा, नौकरी और भविष्य के अवसरों का ज्योतिषीय विश्लेषण।',
+    image: '/images/astrology-benefits/career.png',
+    color: 'blue'
+  },
+  {
+    icon: Heart,
+    title: 'विवाह एवं प्रेम',
+    description: 'विवाह योग, रिश्तों की अनुकूलता और वैवाहिक जीवन का मार्गदर्शन।',
+    image: '/images/astrology-benefits/marriage.png',
+    color: 'rose'
+  },
+  {
+    icon: Wallet,
+    title: 'धन एवं समृद्धि',
+    description: 'धन, आर्थिक स्थिति और समृद्धि से जुड़े योगों का विश्लेषण।',
+    image: '/images/astrology-benefits/wealth.png',
+    color: 'gold'
+  },
+  {
+    icon: HeartPulse,
+    title: 'स्वास्थ्य',
+    description: 'स्वास्थ्य से जुड़े ज्योतिषीय संकेतों और सावधानियों पर मार्गदर्शन।',
+    image: '/images/astrology-benefits/health.png',
+    color: 'purple'
+  },
+  {
+    icon: GraduationCap,
+    title: 'शिक्षा',
+    description: 'शिक्षा, प्रतियोगी परीक्षाओं और अध्ययन के अवसरों का विश्लेषण।',
+    image: '/images/astrology-benefits/education.png',
+    color: 'cyan'
+  },
+  {
+    icon: Users,
+    title: 'परिवार एवं संबंध',
+    description: 'पारिवारिक जीवन, आपसी संबंधों और सामंजस्य पर मार्गदर्शन।',
+    image: '/images/astrology-benefits/family.png',
+    color: 'violet'
+  },
+  {
+    icon: Building2,
+    title: 'व्यवसाय',
+    description: 'व्यापार विस्तार, नए अवसर और महत्वपूर्ण निर्णयों का विश्लेषण।',
+    image: '/images/astrology-benefits/business.png',
+    color: 'blue'
+  },
+  {
+    icon: Sparkles,
+    title: 'आध्यात्मिक मार्गदर्शन',
+    description: 'आध्यात्मिक विकास, ग्रहों के प्रभाव और जीवन के उद्देश्य पर मार्गदर्शन।',
+    image: '/images/astrology-benefits/spiritual.png',
+    color: 'pink'
+  }
 ];
 
 function AstrologyBenefits() {
@@ -29,57 +78,134 @@ function AstrologyBenefits() {
 
       <div className="life-guidance-container">
 
-        {/* CONTENT SECTION */}
+        {/* SECTION HEADER */}
 
-        <div className="life-guidance-content">
+        <div className="life-section-header">
 
           <span className="life-eyebrow">
-            ASTRO MITRA
+            ✦ ASTRO MITRA
           </span>
 
-          <h2>जीवन मार्ग</h2>
+          <h2>
+            जीवन के हर पहलू का
+            <span> ज्योतिषीय मार्गदर्शन</span>
+          </h2>
 
           <p className="life-description">
-            जीवन के विभिन्न पहलुओं में ज्योतिषीय मार्गदर्शन प्राप्त करें
+            जीवन के महत्वपूर्ण निर्णयों में पाएं व्यक्तिगत ज्योतिषीय
+            विश्लेषण और सही दिशा का मार्गदर्शन।
           </p>
 
-          {/* BENEFITS GRID */}
+          <div className="life-gold-divider">
+            <span />
+            <i>✦</i>
+            <span />
+          </div>
 
-          <div className="life-benefits-grid">
+        </div>
 
-            {benefits.map((item) => {
-              const Icon = item.icon;
 
-              return (
-                <div className="life-benefit-card" key={item.title}>
+        {/* BENEFITS GRID */}
+
+        <div className="life-benefits-grid">
+
+          {benefits.map((item, index) => {
+            const Icon = item.icon;
+
+            const message = encodeURIComponent(
+              `Namaste, mujhe ${item.title} ke sambandh mein jyotishiya paramarsh lena hai.`
+            );
+
+            return (
+              <article
+                className={`life-benefit-card ${item.color}`}
+                key={item.title}
+              >
+
+                <span className="life-card-number">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+
+                {/* ILLUSTRATION */}
+
+                <div className="life-benefit-art">
+
+                  <div className="life-art-orbit orbit-one" />
+                  <div className="life-art-orbit orbit-two" />
+
+                  <div className="life-art-glow" />
+
+                  <img
+                    src={item.image}
+                    alt={`${item.title} astrology illustration`}
+                    className="life-benefit-image"
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
 
                   <div className="life-benefit-icon">
-                    <Icon size={25} strokeWidth={1.6} />
+                    <Icon size={38} strokeWidth={1.3} />
                   </div>
+
+                </div>
+
+
+                {/* CONTENT */}
+
+                <div className="life-benefit-content">
 
                   <h3>{item.title}</h3>
 
+                  <p>{item.description}</p>
+
+                  <a
+                    href={`https://wa.me/919315617614?text=${message}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="life-benefit-link"
+                  >
+                    और जानें
+                    <ArrowUpRight size={13} />
+                  </a>
+
                 </div>
-              );
-            })}
+
+              </article>
+            );
+          })}
+
+        </div>
+
+
+        {/* BOTTOM CTA */}
+
+        <div className="life-guidance-bottom">
+
+          <div className="life-bottom-content">
+
+            <span>✦ PERSONAL ASTROLOGY CONSULTATION</span>
+
+            <h3>
+              आपके जीवन के लिए सही दिशा, सही मार्गदर्शन।
+            </h3>
+
+            <p>
+              आपकी कुंडली और आवश्यकताओं के अनुसार व्यक्तिगत परामर्श।
+            </p>
 
           </div>
 
-          {/* CTA BUTTON */}
-
           <a
-  href="https://wa.me/919315617614?text=Namaste%2C%20mujhe%20vyaktigat%20paramarsh%20lena%20hai."
-  className="life-guidance-btn"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  व्यक्तिगत परामर्श प्राप्त करें
-  <span> → </span>
-</a>
-
-          <p className="life-guidance-note">
-            आपकी कुंडली और आवश्यकताओं के अनुसार व्यक्तिगत मार्गदर्शन
-          </p>
+            href="https://wa.me/919315617614?text=Namaste%2C%20mujhe%20vyaktigat%20paramarsh%20lena%20hai."
+            className="life-guidance-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            व्यक्तिगत परामर्श प्राप्त करें
+            <ArrowUpRight size={17} />
+          </a>
 
         </div>
 

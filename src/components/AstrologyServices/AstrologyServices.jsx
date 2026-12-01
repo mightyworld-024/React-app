@@ -1,95 +1,172 @@
 
-import {
-  Orbit,
-  HeartHandshake,
-  BriefcaseBusiness,
-  Wallet,
-  Sun,
-  ChartNoAxesCombined,
-  Sparkles,
-  Gem,
-  HeartPulse
-} from 'lucide-react';
+import { ArrowUpRight } from "lucide-react";
+import "./AstrologyServices.css";
 
-import './AstrologyServices.css';
+// ALL 9 ASTROLOGY SERVICES
+const services = [
+  {
+    number: "01",
+    title: "जन्म कुंडली विश्लेषण",
+    subtitle: "Birth Kundli Analysis",
+    image: "/images/astrology-services/01-kundli-analysis.png",
+    className: "gold",
+  },
+  {
+    number: "02",
+    title: "विवाह एवं कुंडली मिलान",
+    subtitle: "Marriage & Kundli Matching",
+    image: "/images/astrology-services/02-marriage-kundli-matching.png",
+    className: "red",
+  },
+  {
+    number: "03",
+    title: "करियर एवं व्यवसाय",
+    subtitle: "Career & Business",
+    image: "/images/astrology-services/03-career-business.png",
+    className: "blue",
+  },
+  {
+    number: "04",
+    title: "धन एवं वित्त",
+    subtitle: "Wealth & Finance",
+    image: "/images/astrology-services/04-wealth-finance.png",
+    className: "green",
+  },
+  {
+    number: "05",
+    title: "ग्रह दोष एवं उपाय",
+    subtitle: "Planetary Remedies",
+    image: "/images/astrology-services/05-planetary-remedies.png",
+    className: "orange",
+  },
+  {
+    number: "06",
+    title: "दशा एवं गोचर विश्लेषण",
+    subtitle: "Dasha & Transit Analysis",
+    image: "/images/astrology-services/06-dasha-transit-analysis.png",
+    className: "purple",
+  },
+  {
+    number: "07",
+    title: "प्रश्न कुंडली",
+    subtitle: "Prashna Kundli",
+    image: "/images/astrology-services/07-prashna-kundli.png",
+    className: "navy",
+  },
+  {
+    number: "08",
+    title: "रत्न परामर्श",
+    subtitle: "Gemstone Consultation",
+    category: "Teal",
+    image: "/images/astrology-services/08-gemstone-consultation.png",
+    className: "teal",
+  },
+  {
+    number: "09",
+    title: "स्वास्थ्य परामर्श",
+    subtitle: "Health Consultation",
+    category: "Pink",
+    image: "/images/astrology-services/09-health-consultation.png",
+    className: "pink",
+  },
+];
 
 function AstrologyServices() {
-
-  const services = [
-    {
-      icon: Orbit,
-      title: 'जन्म कुंडली विश्लेषण'
-    },
-    {
-      icon: HeartHandshake,
-      title: 'विवाह एवं कुंडली मिलान'
-    },
-    {
-      icon: BriefcaseBusiness,
-      title: 'करियर एवं व्यवसाय'
-    },
-    {
-      icon: Wallet,
-      title: 'धन एवं वित्त'
-    },
-    {
-      icon: Sun,
-      title: 'ग्रह दोष एवं उपाय'
-    },
-    {
-      icon: ChartNoAxesCombined,
-      title: 'दशा एवं गोचर विश्लेषण'
-    },
-    {
-      icon: Sparkles,
-      title: 'प्रश्न कुंडली'
-    },
-    {
-      icon: Gem,
-      title: 'रत्न परामर्श'
-    },
-    {
-      icon: HeartPulse,
-      title: 'स्वास्थ्य परामर्श'
-    }
-  ];
-
   return (
-    <section className="astrology-services" id="services">
+    <section className="astro-services-section" id="astrology-services">
 
-      {/* Section Heading */}
-      <div className="services-heading">
+      {/* SECTION HEADER */}
+      <div className="astro-services-header">
+        <div className="astro-services-heading">
 
-        <h2>हमारी ज्योतिष सेवाएं</h2>
+          <span className="astro-services-eyebrow">
+            EXPLORE YOUR COSMIC PATH
+          </span>
 
-        <p>
-          जीवन के हर महत्वपूर्ण निर्णय में ज्योतिषीय मार्गदर्शन
-        </p>
+          <h2>हमारी ज्योतिष सेवाएं</h2>
+
+          <p>
+            जीवन के हर महत्वपूर्ण निर्णय में ज्योतिषीय मार्गदर्शन
+          </p>
+
+        </div>
+
+        <div className="astro-services-count">
+          <span className="count-dot"></span>
+          09 EXPERT SERVICES
+        </div>
+      </div>
+
+      {/* SERVICES GRID */}
+      <div className="astro-services-grid">
+
+        {services.map((service) => (
+          <article
+            className={`astro-service-card ${service.className}`}
+            key={service.number}
+          >
+
+            {/* IMAGE */}
+            <div className="astro-service-image">
+
+              <img
+                src={service.image}
+                alt={service.subtitle}
+                loading="lazy"
+              />
+
+              <span className="astro-service-number">
+                {service.number}
+              </span>
+
+              <div className="astro-service-image-overlay"></div>
+
+              <span className="astro-image-glow"></span>
+
+            </div>
+
+            {/* CARD CONTENT */}
+            <div className="astro-service-content">
+
+              <div className="astro-service-title-group">
+
+                <h3>{service.title}</h3>
+
+                <span>{service.subtitle}</span>
+
+              </div>
+
+              <div className="astro-service-bottom">
+
+                <span className="astro-service-category">
+                  {service.category}
+                </span>
+
+                <a
+                  href="#contact"
+                  className="astro-service-link"
+                  aria-label={`Explore ${service.subtitle}`}
+                >
+                  <ArrowUpRight size={18} />
+                </a>
+
+              </div>
+
+            </div>
+
+          </article>
+        ))}
 
       </div>
 
-      {/* Services Grid */}
-      <div className="services-grid">
+      {/* BOTTOM BRAND STRIP */}
+      <div className="astro-services-footer">
 
-        {services.map((service, index) => {
-          const Icon = service.icon;
+        <span className="astro-footer-line"></span>
 
-          return (
-            <div className="service-card" key={index}>
+        <p>YOUR JOURNEY. YOUR STARS. YOUR DESTINY.</p>
 
-              <div className="service-icon">
-                <Icon size={30} strokeWidth={1.5} />
-              </div>
-
-              <h3>{service.title}</h3>
-
-              <a href="#consultation" className="service-btn">
-                और जानें
-              </a>
-
-            </div>
-          );
-        })}
+        <span className="astro-footer-line"></span>
 
       </div>
 

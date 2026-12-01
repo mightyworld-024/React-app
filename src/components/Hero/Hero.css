@@ -1,60 +1,113 @@
+
 /* =========================================
-   ASTRO MITRA - HERO SECTION
+   ASTRO MITRA — PREMIUM COSMIC HERO
+   Navy | Violet | Gold | 3D Gradients
 ========================================= */
 
 .hero-section {
+  --hero-gold: #f5c96b;
+  --hero-purple: #b78aff;
+  --hero-bg: #050817;
+
   width: 100%;
-  height: 550px;
-  min-height: 550px;
+  height: 850px;
+  min-height: 850px;
+
   position: relative;
   display: flex;
   align-items: center;
+
   overflow: hidden;
-  background: #050B14;
-  border-bottom: 1px solid rgba(217, 164, 65, 0.3);
+  isolation: isolate;
+
+  background: var(--hero-bg);
+
+  border-bottom: 1px solid rgba(183, 138, 255, 0.3);
 }
 
-/* BACKGROUND IMAGE */
+/* =========================================
+   BACKGROUND IMAGE
+========================================= */
 
 .hero-image {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
+  z-index: -2;
+  overflow: hidden;
 }
 
 .hero-astrologer-img {
   width: 100%;
   height: 100%;
+
   object-fit: cover;
   object-position: center center;
+
   opacity: 1;
+
+  transform: scale(1.015);
+  transition: transform 1.2s ease;
 }
 
-/* DARK OVERLAY */
+/* =========================================
+   COSMIC DARK OVERLAY
+========================================= */
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 10% 35%,
+      rgba(119, 66, 198, 0.19),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 75% 20%,
+      rgba(92, 65, 185, 0.12),
+      transparent 35%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(4, 7, 22, 0.86) 0%,
+      rgba(5, 8, 24, 0.73) 37%,
+      rgba(5, 8, 24, 0.18) 72%,
+      rgba(5, 8, 24, 0.05) 100%
+    );
+}
 
 .hero-section::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
+
   pointer-events: none;
 
   background: linear-gradient(
-    90deg,
-    rgba(5, 11, 20, 0.16) 0%,
-    rgba(5, 11, 20, 0.06) 40%,
-    transparent 75%
+    180deg,
+    rgba(5, 8, 23, 0.08) 0%,
+    transparent 55%,
+    rgba(5, 8, 23, 0.48) 100%
   );
 }
 
-/* CONTENT */
+/* =========================================
+   CONTENT
+========================================= */
 
 .hero-content {
   width: 100%;
   height: 100%;
-  min-height: 550px;
+  min-height: 680px;
+
   padding: 35px 4%;
 
   display: flex;
@@ -64,143 +117,297 @@
   z-index: 2;
 }
 
-/* LEFT TEXT */
+/* =========================================
+   HERO TEXT
+========================================= */
 
 .hero-text {
   width: 49%;
-  max-width: 540px;
+  max-width: 570px;
+
+  position: relative;
 }
 
+/* MAIN HEADING */
+
 .hero-text h1 {
-  font-size: clamp(25px, 3vw, 36px);
+  font-size: clamp(27px, 3.1vw, 39px);
   font-weight: 800;
   line-height: 1.4;
-  color: #FFFFFF;
-  margin-bottom: 12px;
+
+  color: #fffaf3;
+
+  margin-bottom: 16px;
+
+  letter-spacing: -0.7px;
+
+  text-shadow:
+    0 3px 15px rgba(0, 0, 0, 0.4);
 }
+
+/* GOLD + VIOLET GRADIENT TEXT */
 
 .hero-text h1 span {
   display: block;
-  color: #F5C96B;
+
+  background: linear-gradient(
+    100deg,
+    #f9d98a 0%,
+    #e8bd70 35%,
+    #d5a8ff 75%,
+    #a97be8 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(
+    0 3px 12px rgba(173, 112, 255, 0.17)
+  );
 }
+
+/* DESCRIPTION */
 
 .hero-text p {
-  max-width: 480px;
+  max-width: 500px;
+
   font-size: 14px;
-  line-height: 1.8;
-  color: #FFFFFF;
-  margin-bottom: 20px;
+  line-height: 1.9;
+
+  color: #e4ddec;
+
+  margin-bottom: 24px;
+
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-/* BUTTONS */
+/* =========================================
+   HERO BUTTONS
+========================================= */
 
 .hero-buttons {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
+
   flex-wrap: wrap;
-  margin-bottom: 27px;
+
+  margin-bottom: 30px;
 }
 
+/* COMMON BUTTON */
+
 .hero-btn {
+  position: relative;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 8px;
 
-  padding: 11px 20px;
-  border-radius: 6px;
+  padding: 13px 21px;
+
+  border-radius: 9px;
 
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 750;
 
-  transition: all 0.3s ease;
   text-decoration: none;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    filter 0.35s ease;
+
+  cursor: pointer;
 }
 
+/* BUTTON LIGHT REFLECTION */
+
+.hero-btn::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: -120%;
+
+  width: 70%;
+  height: 100%;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+}
+
+.hero-btn:hover::before {
+  left: 150%;
+}
+
+/* GOLD PRIMARY BUTTON */
+
 .primary-btn {
-  color: #17100A;
+  color: #27172b;
+
   background: linear-gradient(
     135deg,
-    #F9D47D,
-    #D9A441
+    #ffe6a3 0%,
+    #f3cb76 35%,
+    #d6a344 75%,
+    #bd852f 100%
   );
+
+  border: 1px solid rgba(255, 229, 167, 0.75);
+
+  box-shadow:
+    0 5px 0 #916526,
+    0 9px 22px rgba(215, 164, 65, 0.26),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
 }
 
 .primary-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 18px rgba(217, 164, 65, 0.35);
+  transform: translateY(-4px);
+
+  filter: brightness(1.09);
+
+  box-shadow:
+    0 7px 0 #916526,
+    0 14px 28px rgba(230, 178, 82, 0.35),
+    0 0 25px rgba(230, 178, 82, 0.2),
+    inset 0 1px 3px rgba(255, 255, 255, 0.8);
 }
 
+.primary-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #916526;
+}
+
+/* WHATSAPP BUTTON */
+
 .whatsapp-btn {
-  color: #FFFFFF;
-  background: #079E55;
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #19c779,
+    #079c59 55%,
+    #047b48
+  );
+
+  border: 1px solid rgba(116, 255, 186, 0.4);
+
+  box-shadow:
+    0 5px 0 #045b39,
+    0 9px 22px rgba(0, 200, 116, 0.19),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3);
 }
 
 .whatsapp-btn:hover {
-  background: #08B965;
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+
+  filter: brightness(1.1);
+
+  box-shadow:
+    0 7px 0 #045b39,
+    0 13px 27px rgba(0, 220, 130, 0.3),
+    0 0 20px rgba(0, 220, 130, 0.18);
 }
 
-/* TRUST INDICATORS */
+.whatsapp-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #045b39;
+}
+
+/* =========================================
+   TRUST INDICATORS
+========================================= */
 
 .hero-trust {
   display: flex;
   align-items: center;
-  gap: 25px;
+
+  gap: 23px;
   flex-wrap: wrap;
 }
 
 .trust-item {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 
   font-size: 11px;
-  font-weight: 500;
-  color: #F5D58F;
+  font-weight: 600;
+
+  color: #e9d7ff;
+
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 .trust-item span {
-  color: #F5C96B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #f5c96b;
   font-size: 16px;
+
+  filter: drop-shadow(
+    0 0 6px rgba(245, 201, 107, 0.45)
+  );
 }
 
-/* TABLET */
+/* =========================================
+   TABLET
+========================================= */
 
 @media (max-width: 1024px) {
+
   .hero-section {
-    height: 480px;
-    min-height: 480px;
+    height: 600px;
+    min-height: 600px;
   }
 
   .hero-content {
-    min-height: 480px;
+    min-height: 600px;
   }
 
   .hero-text {
-    width: 52%;
+    width: 53%;
   }
 
   .hero-text h1 {
-    font-size: 27px;
+    font-size: 29px;
   }
 
   .hero-text p {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .hero-trust {
-    gap: 14px;
+    gap: 15px;
   }
 }
 
-/* MOBILE */
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 768px) {
+
   .hero-section {
-    height: 530px;
-    min-height: 530px;
+    height: 620px;
+    min-height: 620px;
+
     align-items: flex-start;
   }
 
@@ -211,26 +418,43 @@
   .hero-astrologer-img {
     width: 100%;
     height: 100%;
+
     object-fit: cover;
     object-position: 75% center;
-    opacity: 1;
   }
 
-  /* LIGHTER OVERLAY */
+  /* MOBILE COSMIC OVERLAY */
+
+  .hero-section::before {
+    background:
+      radial-gradient(
+        circle at 80% 15%,
+        rgba(138, 78, 222, 0.18),
+        transparent 40%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(5, 8, 23, 0.06) 0%,
+        rgba(5, 8, 23, 0.18) 30%,
+        rgba(5, 8, 23, 0.78) 65%,
+        rgba(5, 8, 23, 0.95) 100%
+      );
+  }
 
   .hero-section::after {
     background: linear-gradient(
       180deg,
-      rgba(5, 11, 20, 0.02) 0%,
-      rgba(5, 11, 20, 0.08) 40%,
-      rgba(5, 11, 20, 0.48) 100%
+      transparent 40%,
+      rgba(5, 8, 23, 0.3) 100%
     );
   }
 
   .hero-content {
     height: 100%;
-    min-height: 530px;
-    padding: 45px 20px 25px;
+    min-height: 620px;
+
+    padding: 45px 20px 27px;
+
     align-items: flex-end;
   }
 
@@ -240,27 +464,28 @@
   }
 
   .hero-text h1 {
-    font-size: 27px;
+    font-size: 28px;
     line-height: 1.4;
   }
 
   .hero-text p {
     font-size: 13px;
-    color: #FFFFFF;
+    line-height: 1.8;
+    color: #eee6f5;
   }
 
   .hero-buttons {
-    gap: 10px;
-    margin-bottom: 27px;
+    gap: 12px;
+    margin-bottom: 25px;
   }
 
   .hero-btn {
-    padding: 11px 13px;
+    padding: 12px 14px;
     font-size: 11px;
   }
 
   .hero-trust {
-    gap: 15px;
+    gap: 14px;
   }
 
   .trust-item {
@@ -268,16 +493,20 @@
   }
 }
 
-/* SMALL MOBILE */
+/* =========================================
+   SMALL MOBILE
+========================================= */
 
 @media (max-width: 380px) {
+
   .hero-section {
-    height: 530px;
-    min-height: 530px;
+    height: 620px;
+    min-height: 620px;
   }
 
   .hero-content {
-    padding: 35px 14px 22px;
+    min-height: 620px;
+    padding: 35px 14px 23px;
   }
 
   .hero-text h1 {
@@ -289,7 +518,7 @@
   }
 
   .hero-btn {
-    padding: 10px 11px;
+    padding: 11px 11px;
     font-size: 10px;
   }
 
@@ -299,5 +528,18 @@
 
   .trust-item {
     font-size: 9px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-btn,
+  .hero-btn::before,
+  .hero-astrologer-img {
+    transition: none;
   }
 }

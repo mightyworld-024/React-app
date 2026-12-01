@@ -1,195 +1,607 @@
 
-/* =========================================
-   ASTRO MITRA - ASTROLOGY SERVICES
-========================================= */
+/* ==========================================
+   ASTRO MITRA — COSMIC ASTROLOGY PLATFORM
+========================================== */
 
-.astrology-services {
+.astro-platform {
+  --astro-bg: #050817;
+  --astro-card: #091329;
+  --astro-border: rgba(135, 142, 219, 0.25);
+  --astro-gold: #d6ae62;
+  --astro-purple: #a879e8;
+  --astro-text: #f4f0ed;
+  --astro-muted: #a5abc1;
+
+  position: relative;
   width: 100%;
-  padding: 28px 25px 30px;
-  background: #050B14;
-  border-bottom: 1px solid rgba(217, 164, 65, 0.25);
+  padding: 35px 4.5% 25px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(69, 51, 133, 0.16),
+      transparent 55%
+    ),
+    var(--astro-bg);
+
+  color: var(--astro-text);
+  box-sizing: border-box;
+  isolation: isolate;
 }
 
-/* SECTION HEADING */
+/* ==========================================
+   HERO SECTION
+========================================== */
 
-.services-heading {
-  margin-bottom: 20px;
-}
-
-.services-heading h2 {
-  color: #F5F0E5;
-  font-size: 25px;
-  font-weight: 700;
-  margin-bottom: 5px;
-}
-
-.services-heading p {
-  color: #AFAFAF;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-/* SERVICES GRID */
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+.astro-platform-hero {
+  position: relative;
   width: 100%;
-}
-
-/* SERVICE CARD */
-
-.service-card {
-  min-height: 145px;
-  padding: 15px 10px;
-
+  min-height: 340px;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(138, 126, 203, 0.25);
+  border-radius: 22px;
+  background: #080d22;
+  margin-bottom: 24px;
+  isolation: isolate;
+}
+
+.astro-hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(5, 9, 28, 0.97) 0%,
+      rgba(5, 9, 28, 0.85) 43%,
+      rgba(5, 9, 28, 0.2) 100%
+    ),
+    url("/images/astrology/cosmic-background.png");
+
+  background-size: cover;
+  background-position: center;
+}
+
+.astro-hero-content {
+  position: relative;
+  z-index: 3;
+  width: 60%;
+  padding: 35px 30px;
+}
+
+/* BRAND */
+
+.astro-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 36px;
+}
+
+.astro-brand-icon {
+  width: 47px;
+  height: 47px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
+
+  color: var(--astro-gold);
+
+  border: 1px solid rgba(214, 174, 98, 0.6);
+  border-radius: 50%;
+
+  box-shadow: 0 0 20px rgba(214, 174, 98, 0.13);
+}
+
+.astro-brand > span {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: var(--astro-gold);
+}
+
+/* HERO HEADING */
+
+.astro-eyebrow {
+  display: block;
+  margin-bottom: 13px;
+
+  color: var(--astro-gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.astro-hero-heading h1 {
+  max-width: 650px;
+  margin: 0;
+
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 3.8vw, 51px);
+  line-height: 1.17;
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.astro-hero-heading h1 span {
+  display: block;
 
   background: linear-gradient(
-    145deg,
-    #0D1725,
-    #080F19
+    90deg,
+    #c69bf4,
+    #9e77e6,
+    #e0b6f7
   );
 
-  border: 1px solid rgba(217, 164, 65, 0.38);
-  border-radius: 9px;
-
-  transition: all 0.3s ease;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* CENTER THE NINTH CARD */
-
-.service-card:last-child {
-  grid-column: 2 / 4;
-  width: 50%;
-  justify-self: center;
+.astro-hero-heading p {
+  margin: 17px 0 0;
+  color: #b5b9ce;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
-/* ICON */
+/* HERO BUTTONS */
 
-.service-icon {
-  color: #D9A441;
-  margin-bottom: 10px;
+.astro-hero-actions {
+  position: absolute;
+  top: 28px;
+  right: 30px;
+
+  display: flex;
+  gap: 13px;
+}
+
+.astro-hero-action {
+  width: 39px;
+  height: 39px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  transition: transform 0.3s ease, color 0.3s ease;
+  color: #e8e7f2;
+  background: rgba(15, 20, 48, 0.6);
+
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 50%;
+
+  cursor: pointer;
+  transition: 0.3s ease;
 }
 
-/* CARD TITLE */
+.astro-hero-action:hover {
+  color: var(--astro-gold);
+  border-color: var(--astro-gold);
+  transform: translateY(-3px);
+}
 
-.service-card h3 {
-  color: #F1E8D5;
-  font-size: 14px;
+/* HERO ART */
+
+.astro-hero-art {
+  position: absolute;
+  z-index: 1;
+
+  top: 0;
+  right: 3%;
+  bottom: 0;
+
+  width: 43%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+}
+
+.astro-hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 0 30px rgba(130, 79, 225, 0.22));
+}
+
+/* ==========================================
+   FEATURE GRID
+========================================== */
+
+.astro-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+/* ==========================================
+   FEATURE CARD
+========================================== */
+
+.astro-feature-card {
+  position: relative;
+  min-width: 0;
+  min-height: 235px;
+
+  display: grid;
+  grid-template-columns: 43% 57%;
+  align-items: center;
+
+  padding: 25px 17px 20px;
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 20% 50%,
+      rgba(91, 65, 155, 0.13),
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      #0c1730,
+      #080f22
+    );
+
+  border: 1px solid var(--astro-border);
+  border-radius: 15px;
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.astro-feature-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    120deg,
+    transparent 25%,
+    rgba(157, 116, 227, 0.055),
+    transparent 75%
+  );
+
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.astro-feature-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(183, 144, 238, 0.65);
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.25),
+    0 0 25px rgba(121, 82, 190, 0.08);
+}
+
+.astro-feature-card:hover::before {
+  opacity: 1;
+}
+
+/* CARD NUMBER */
+
+.astro-feature-number {
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  z-index: 2;
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+
+  color: var(--astro-gold);
+
+  border: 1px solid rgba(214, 174, 98, 0.55);
+  border-radius: 50%;
+
+  background: rgba(7, 12, 30, 0.8);
+}
+
+/* CARD IMAGE */
+
+.astro-feature-visual {
+  width: 100%;
+  height: 165px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+.astro-feature-visual img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  filter: drop-shadow(
+    0 5px 16px rgba(130, 87, 230, 0.25)
+  );
+
+  transition: transform 0.45s ease;
+}
+
+.astro-feature-card:hover .astro-feature-visual img {
+  transform: scale(1.07);
+}
+
+/* CARD CONTENT */
+
+.astro-feature-content {
+  position: relative;
+  z-index: 2;
+
+  padding: 5px 4px 0 8px;
+}
+
+.astro-feature-content h2 {
+  margin: 0 0 11px;
+
+  font-family: Georgia, serif;
+  font-size: clamp(15px, 1.25vw, 19px);
   font-weight: 600;
-  line-height: 1.5;
-  margin-bottom: 9px;
+  line-height: 1.35;
+
+  color: #f2edf4;
 }
 
-/* BUTTON */
+.astro-feature-content p {
+  margin: 0 0 15px;
 
-.service-btn {
+  color: var(--astro-muted);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+/* SERVICES TAGS */
+
+.astro-feature-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 13px;
+}
+
+.astro-feature-services span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  padding: 4px 13px;
+  padding: 7px 10px;
 
-  color: #F5C96B;
-  background: rgba(217, 164, 65, 0.12);
+  color: #d6b9f2;
+  background: rgba(110, 73, 171, 0.18);
 
-  border: 1px solid rgba(217, 164, 65, 0.35);
+  border: 1px solid rgba(151, 111, 203, 0.2);
   border-radius: 20px;
 
   font-size: 10px;
+  white-space: nowrap;
+}
+
+/* EXPLORE LINK */
+
+.astro-feature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--astro-gold);
+  font-size: 11px;
   font-weight: 600;
+  text-decoration: none;
 
-  transition: all 0.3s ease;
+  transition: gap 0.3s ease;
 }
 
-/* HOVER EFFECT */
-
-.service-card:hover {
-  transform: translateY(-4px);
-  border-color: #D9A441;
-
-  box-shadow: 0 6px 20px rgba(217, 164, 65, 0.12);
+.astro-feature-link:hover {
+  gap: 12px;
 }
 
-.service-card:hover .service-icon {
-  color: #F5C96B;
-  transform: scale(1.12);
+/* ==========================================
+   FOOTER
+========================================== */
+
+.astro-platform-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  padding: 28px 10px 5px;
+
+  color: rgba(214, 174, 98, 0.8);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
 }
 
-.service-card:hover .service-btn {
-  color: #080D15;
-  background: #D9A441;
-  border-color: #D9A441;
-}
+/* ==========================================
+   TABLET
+========================================== */
 
-/* TABLET */
-
-@media (max-width: 1024px) {
-  .astrology-services {
-    padding: 25px 20px;
+@media (max-width: 1050px) {
+  .astro-platform {
+    padding: 25px 3%;
   }
 
-  .services-grid {
-    gap: 10px;
+  .astro-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .service-card {
-    min-height: 130px;
+  .astro-feature-card {
+    min-height: 230px;
   }
 
-  .service-card h3 {
+  .astro-hero-content {
+    width: 65%;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 650px) {
+  .astro-platform {
+    padding: 18px 13px;
+  }
+
+  .astro-platform-hero {
+    min-height: 440px;
+    align-items: flex-start;
+    border-radius: 15px;
+  }
+
+  .astro-hero-background {
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(5, 9, 28, 0.96) 0%,
+        rgba(5, 9, 28, 0.78) 48%,
+        rgba(5, 9, 28, 0.25) 100%
+      ),
+      url("/images/astrology/cosmic-background.png");
+  }
+
+  .astro-hero-content {
+    width: 100%;
+    padding: 25px 19px;
+  }
+
+  .astro-brand {
+    margin-bottom: 27px;
+  }
+
+  .astro-brand-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .astro-brand > span {
+    font-size: 17px;
+    letter-spacing: 4px;
+  }
+
+  .astro-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .astro-hero-heading h1 {
+    font-size: clamp(27px, 7vw, 36px);
+  }
+
+  .astro-hero-heading p {
+    max-width: 310px;
     font-size: 12px;
   }
-}
 
-/* MOBILE */
-
-@media (max-width: 600px) {
-  .astrology-services {
-    padding: 22px 15px;
+  .astro-hero-actions {
+    top: 23px;
+    right: 17px;
+    gap: 7px;
   }
 
-  .services-heading h2 {
-    font-size: 21px;
+  .astro-hero-action {
+    width: 33px;
+    height: 33px;
   }
 
-  .services-heading p {
+  .astro-hero-art {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 47%;
+  }
+
+  .astro-features-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .astro-feature-card {
+    min-height: 205px;
+    grid-template-columns: 42% 58%;
+    padding: 25px 14px 17px;
+  }
+
+  .astro-feature-visual {
+    height: 155px;
+  }
+
+  .astro-feature-content {
+    padding-left: 5px;
+  }
+
+  .astro-feature-content h2 {
+    font-size: 17px;
+  }
+
+  .astro-feature-content p {
     font-size: 11px;
   }
 
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+  .astro-feature-number {
+    top: 10px;
+    left: 11px;
+    width: 29px;
+    height: 29px;
+    font-size: 11px;
   }
 
-  .service-card {
-    min-height: 125px;
-    padding: 12px 8px;
+  .astro-feature-services span {
+    font-size: 9px;
+    padding: 6px 8px;
   }
 
-  .service-card:last-child {
-    grid-column: 1 / 3;
-    width: 50%;
+  .astro-platform-footer {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    gap: 8px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .astro-feature-card {
+    grid-template-columns: 38% 62%;
+    padding-inline: 10px;
   }
 
-  .service-card h3 {
-    font-size: 12px;
+  .astro-feature-content h2 {
+    font-size: 15px;
   }
 
-  .service-icon svg {
-    width: 25px;
-    height: 25px;
+  .astro-feature-content p {
+    font-size: 10px;
+  }
+
+  .astro-feature-visual {
+    height: 135px;
   }
 }
