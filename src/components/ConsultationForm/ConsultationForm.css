@@ -1,18 +1,73 @@
-
-/* =========================================
-   ASTRO MITRA - CONSULTATION SECTION
-========================================= */
+/* =====================================================
+   ASTRO MITRA — PREMIUM COSMIC CONSULTATION
+   Navy + Royal Purple + Antique Gold
+===================================================== */
 
 .consultation-form-section {
+  --cosmic-navy: #080d20;
+  --cosmic-purple: #211536;
+  --cosmic-purple-light: #6842a0;
+  --cosmic-gold: #d6ae62;
+  --cosmic-gold-light: #f5d58a;
+
+  position: relative;
+  isolation: isolate;
+
   width: 100%;
   padding: 85px 4%;
+
   box-sizing: border-box;
-  background: #050b15;
+  overflow: hidden;
+
+  background-color: #050817;
+
+  background-image:
+    linear-gradient(
+      rgba(5, 8, 23, 0.32),
+      rgba(5, 8, 23, 0.55)
+    ),
+    url("/images/astrology-services/AstrologyServicesbackground.png");
+
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
+/* Ambient purple glow */
+
+.consultation-form-section::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 50%,
+      rgba(104, 66, 160, 0.22),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 85% 50%,
+      rgba(82, 49, 133, 0.2),
+      transparent 45%
+    );
+}
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
+
 .consultation-form-container {
+  position: relative;
+
   width: 100%;
   max-width: 1500px;
+
   margin: auto;
   padding: 45px;
 
@@ -21,186 +76,360 @@
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   gap: 45px;
+
   align-items: center;
 
-  background: linear-gradient(
-    145deg,
-    #101a29,
-    #070d18
-  );
+  background:
+    linear-gradient(
+      135deg,
+      rgba(17, 23, 45, 0.94),
+      rgba(31, 20, 49, 0.94) 52%,
+      rgba(8, 13, 32, 0.97)
+    );
 
-  border: 1px solid rgba(167, 123, 44, 0.7);
-  border-radius: 18px;
+  border: 1px solid rgba(214, 174, 98, 0.55);
 
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+  border-radius: 20px;
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.45),
+    0 0 45px rgba(104, 66, 160, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
+/* Decorative top border */
 
-/* =========================================
-   LEFT SIDE - FORM
-========================================= */
+.consultation-form-container::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 8%;
+
+  width: 84%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245, 213, 138, 0.7),
+    rgba(170, 119, 220, 0.5),
+    transparent
+  );
+}
+
+/* =====================================================
+   LEFT SIDE — FORM
+===================================================== */
 
 .consultation-form-left {
+  position: relative;
+
   width: 100%;
   min-width: 0;
+
+  z-index: 2;
 }
+
+/* =====================================================
+   FORM HEADING
+===================================================== */
 
 .form-heading {
   margin-bottom: 28px;
 }
 
 .form-eyebrow {
-  color: #e7b84e;
+  display: inline-block;
+
+  color: var(--cosmic-gold-light);
+
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
+
+  text-shadow: 0 0 15px rgba(214, 174, 98, 0.35);
 }
 
 .form-heading h2 {
   color: #f5c75e;
+
+  font-family: Georgia, serif;
+
   font-size: clamp(25px, 2.5vw, 36px);
   line-height: 1.5;
+
   margin: 12px 0;
+
+  text-shadow:
+    0 0 20px rgba(214, 174, 98, 0.15);
 }
 
 .form-heading p {
-  color: #b9c2d0;
+  color: #c0b6d1;
+
   font-size: 14px;
   line-height: 1.8;
+
   margin: 0;
 }
 
-
-/* =========================================
+/* =====================================================
    FORM LAYOUT
-========================================= */
+===================================================== */
 
 .kundli-form {
   display: flex;
   flex-direction: column;
+
   gap: 14px;
 }
+
+/* INPUTS / SELECT / TEXTAREA */
 
 .kundli-form input,
 .kundli-form select,
 .kundli-form textarea {
   width: 100%;
   min-width: 0;
+
   box-sizing: border-box;
 
-  padding: 14px;
+  padding: 15px 16px;
 
-  background: #f7f8fa;
-  color: #202633;
+  color: #f6f0ff;
 
-  border: 1px solid #d5d7dc;
-  border-radius: 7px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(41, 29, 65, 0.85),
+      rgba(17, 20, 43, 0.9)
+    );
+
+  border: 1px solid rgba(151, 115, 198, 0.34);
+
+  border-radius: 9px;
 
   font-family: inherit;
   font-size: 13px;
 
   outline: none;
-  transition: all 0.25s ease;
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+
+  color-scheme: dark;
 }
+
+/* INPUT HOVER */
+
+.kundli-form input:hover,
+.kundli-form select:hover,
+.kundli-form textarea:hover {
+  border-color: rgba(183, 145, 225, 0.65);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(49, 34, 77, 0.95),
+      rgba(21, 23, 49, 0.95)
+    );
+}
+
+/* INPUT FOCUS */
 
 .kundli-form input:focus,
 .kundli-form select:focus,
 .kundli-form textarea:focus {
-  border-color: #e4b447;
+  border-color: var(--cosmic-gold);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(47, 32, 76, 0.98),
+      rgba(17, 21, 46, 0.98)
+    );
 
   box-shadow:
-    0 0 0 3px rgba(228, 180, 71, 0.15);
+    0 0 0 3px rgba(104, 66, 160, 0.22),
+    0 0 18px rgba(214, 174, 98, 0.12);
+
+  transform: translateY(-1px);
 }
+
+/* PLACEHOLDER */
 
 .kundli-form input::placeholder,
 .kundli-form textarea::placeholder {
-  color: #777f8b;
+  color: #a89bbd;
+  opacity: 1;
 }
+
+/* SELECT */
 
 .kundli-form select {
   cursor: pointer;
 }
 
+.kundli-form select option {
+  color: #f6f0ff;
+  background: #211536;
+}
+
+/* TEXTAREA */
+
 .kundli-form textarea {
   resize: vertical;
   min-height: 100px;
+  line-height: 1.7;
 }
 
-
-/* TWO COLUMN INPUT ROW */
+/* =====================================================
+   TWO COLUMN INPUT ROW
+===================================================== */
 
 .form-row {
   display: grid;
+
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
 
-
-/* =========================================
+/* =====================================================
    SUBMIT BUTTON
-========================================= */
+===================================================== */
 
 .consultation-submit-btn {
+  position: relative;
+
   width: 100%;
-  padding: 15px 20px;
+
+  padding: 16px 20px;
 
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
 
-  border: none;
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 224, 157, 0.7);
   border-radius: 30px;
 
   background: linear-gradient(
-    90deg,
-    #e5ad3f,
-    #ffdc7b
+    100deg,
+    #d6a43e 0%,
+    #f5cf73 50%,
+    #ffe49a 100%
   );
 
-  color: #17100a;
+  color: #211536;
 
+  font-family: inherit;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
 
   cursor: pointer;
-  transition: all 0.3s ease;
+
+  box-shadow:
+    0 8px 25px rgba(214, 174, 98, 0.2),
+    0 0 20px rgba(104, 66, 160, 0.16);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
 }
 
-.consultation-submit-btn span {
-  font-size: 19px;
-  transition: transform 0.3s ease;
+/* BUTTON SHINE */
+
+.consultation-submit-btn::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -110%;
+
+  width: 60%;
+  height: 100%;
+
+  transform: skewX(-25deg);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+
+  transition: left 0.65s ease;
+}
+
+.consultation-submit-btn:hover::before {
+  left: 150%;
 }
 
 .consultation-submit-btn:hover {
   transform: translateY(-3px);
 
   box-shadow:
-    0 8px 25px rgba(229, 173, 63, 0.3);
+    0 12px 30px rgba(214, 174, 98, 0.35),
+    0 0 25px rgba(104, 66, 160, 0.3);
+
+  filter: brightness(1.06);
+}
+
+.consultation-submit-btn:active {
+  transform: translateY(-1px);
+}
+
+.consultation-submit-btn span {
+  position: relative;
+  z-index: 1;
+
+  font-size: 20px;
+
+  transition: transform 0.3s ease;
 }
 
 .consultation-submit-btn:hover span {
   transform: translateX(5px);
 }
 
-
-/* PRIVACY TEXT */
+/* =====================================================
+   PRIVACY TEXT
+===================================================== */
 
 .form-privacy {
   text-align: center;
-  color: #aeb8c7;
+
+  color: #b9aecb;
+
   font-size: 11px;
+  line-height: 1.7;
+
   margin-top: 2px;
 }
 
 .form-privacy span {
   margin-right: 5px;
+
+  filter: drop-shadow(
+    0 0 5px rgba(214, 174, 98, 0.5)
+  );
 }
 
-
-/* =========================================
-   RIGHT SIDE - GALAXY
-========================================= */
+/* =====================================================
+   RIGHT SIDE — GALAXY
+===================================================== */
 
 .consultation-galaxy {
   position: relative;
@@ -210,30 +439,81 @@
   min-height: 600px;
 
   overflow: hidden;
-  border-radius: 15px;
+
+  border-radius: 16px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
+  isolation: isolate;
+
   background:
     radial-gradient(
+      ellipse at 50% 40%,
+      rgba(104, 66, 160, 0.34) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
       ellipse at center,
-      #172b48 0%,
-      #0a1425 48%,
-      #050b15 100%
+      #1c1b3b 0%,
+      #10152d 48%,
+      #080d20 100%
     );
+
+  border: 1px solid rgba(145, 110, 192, 0.3);
+
+  box-shadow:
+    inset 0 0 60px rgba(104, 66, 160, 0.13),
+    0 0 30px rgba(104, 66, 160, 0.12);
 }
 
+/* =====================================================
+   GALAXY AMBIENT LIGHT
+===================================================== */
 
-/* =========================================
+.consultation-galaxy::before {
+  content: "";
+
+  position: absolute;
+  inset: -20%;
+
+  z-index: 0;
+
+  background:
+    radial-gradient(
+      circle at 50% 38%,
+      rgba(214, 174, 98, 0.13),
+      transparent 23%
+    ),
+    radial-gradient(
+      circle at 25% 30%,
+      rgba(136, 83, 196, 0.23),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 78% 70%,
+      rgba(91, 57, 159, 0.2),
+      transparent 40%
+    );
+
+  filter: blur(25px);
+
+  animation: galaxyAmbient 9s ease-in-out infinite alternate;
+
+  pointer-events: none;
+}
+
+/* =====================================================
    STARS
-========================================= */
+===================================================== */
 
 .galaxy-stars {
   position: absolute;
   inset: 0;
+
   z-index: 1;
+
   pointer-events: none;
 }
 
@@ -247,18 +527,21 @@
   height: 3px;
 
   background: #fff3cb;
+
   border-radius: 50%;
 
-  box-shadow: 0 0 8px #f5c75e;
+  box-shadow:
+    0 0 8px #f5c75e,
+    0 0 14px rgba(214, 174, 98, 0.5);
 
   animation: starTwinkle 2.5s ease-in-out infinite;
+
   animation-delay: var(--star-delay);
 }
 
-
-/* =========================================
+/* =====================================================
    NEBULA EFFECT
-========================================= */
+===================================================== */
 
 .galaxy-nebula {
   position: absolute;
@@ -272,14 +555,18 @@
   background:
     radial-gradient(
       ellipse at 30% 40%,
-      rgba(73, 106, 174, 0.25),
+      rgba(126, 83, 196, 0.35),
       transparent 55%
     ),
-
     radial-gradient(
       ellipse at 70% 60%,
-      rgba(177, 113, 64, 0.18),
+      rgba(177, 113, 164, 0.2),
       transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(214, 174, 98, 0.12),
+      transparent 60%
     );
 
   filter: blur(30px);
@@ -289,10 +576,9 @@
   pointer-events: none;
 }
 
-
-/* =========================================
+/* =====================================================
    ORBIT SYSTEM
-========================================= */
+===================================================== */
 
 .galaxy-orbit {
   position: absolute;
@@ -301,11 +587,11 @@
   left: 50%;
 
   border: 1px solid rgba(225, 190, 117, 0.35);
+
   border-radius: 50%;
 
   z-index: 2;
 }
-
 
 /* FIRST ORBIT */
 
@@ -318,7 +604,6 @@
   animation: orbitRotate 12s linear infinite;
 }
 
-
 /* SECOND ORBIT */
 
 .orbit-two {
@@ -327,9 +612,10 @@
 
   transform: translate(-50%, -50%) rotateX(65deg);
 
+  border-color: rgba(165, 122, 220, 0.5);
+
   animation: orbitRotateTwo 18s linear infinite;
 }
-
 
 /* THIRD ORBIT */
 
@@ -339,13 +625,14 @@
 
   transform: translate(-50%, -50%) rotateX(65deg);
 
+  border-color: rgba(225, 190, 117, 0.25);
+
   animation: orbitRotateThree 25s linear infinite;
 }
 
-
-/* =========================================
+/* =====================================================
    PLANETS
-========================================= */
+===================================================== */
 
 .orbit-planet {
   position: absolute;
@@ -360,16 +647,20 @@
 
   background: #f5c75e;
 
-  box-shadow: 0 0 15px #f5c75e;
+  box-shadow:
+    0 0 15px #f5c75e,
+    0 0 28px rgba(245, 199, 94, 0.5);
 }
 
 .planet-two {
   width: 19px;
   height: 19px;
 
-  background: #8aa9e5;
+  background: #a98be7;
 
-  box-shadow: 0 0 20px #628edb;
+  box-shadow:
+    0 0 20px #8f6acb,
+    0 0 35px rgba(143, 106, 203, 0.5);
 }
 
 .planet-three {
@@ -378,13 +669,14 @@
 
   background: #d68b73;
 
-  box-shadow: 0 0 15px #d68b73;
+  box-shadow:
+    0 0 15px #d68b73,
+    0 0 25px rgba(214, 139, 115, 0.45);
 }
 
-
-/* =========================================
+/* =====================================================
    CENTRAL COSMIC SPHERE
-========================================= */
+===================================================== */
 
 .galaxy-core {
   position: absolute;
@@ -409,14 +701,15 @@
       #fff0bc,
       #d9a33f 25%,
       #8a5724 55%,
-      #24172b 80%
+      #39204e 80%
     );
 
   border: 2px solid rgba(255, 218, 132, 0.7);
 
   box-shadow:
     0 0 25px rgba(255, 190, 70, 0.45),
-    0 0 70px rgba(98, 133, 209, 0.3),
+    0 0 70px rgba(143, 106, 203, 0.4),
+    0 0 110px rgba(104, 66, 160, 0.2),
     inset -15px -15px 30px rgba(0, 0, 0, 0.5);
 
   z-index: 3;
@@ -447,13 +740,14 @@
 
   color: #fff5d6;
 
-  text-shadow: 0 0 25px #fff;
+  text-shadow:
+    0 0 25px #fff,
+    0 0 45px rgba(214, 174, 98, 0.7);
 }
 
-
-/* =========================================
+/* =====================================================
    GALAXY CAPTION
-========================================= */
+===================================================== */
 
 .galaxy-caption {
   position: absolute;
@@ -475,31 +769,39 @@
   font-weight: 700;
 
   letter-spacing: 3px;
+
+  text-shadow:
+    0 0 15px rgba(214, 174, 98, 0.35);
 }
 
 .galaxy-caption h3 {
   color: #fff1d0;
 
+  font-family: Georgia, serif;
+
   font-size: 32px;
   line-height: 1.3;
 
   margin: 12px 0;
+
+  text-shadow:
+    0 0 25px rgba(143, 106, 203, 0.25);
 }
 
 .galaxy-caption p {
-  color: #b9c2d0;
+  color: #c2bdd1;
 
   font-size: 13px;
   line-height: 1.8;
 
   max-width: 320px;
+
   margin: auto;
 }
 
-
-/* =========================================
+/* =====================================================
    ANIMATIONS
-========================================= */
+===================================================== */
 
 @keyframes orbitRotate {
   from {
@@ -532,7 +834,8 @@
 }
 
 @keyframes sphereFloat {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate(-50%, -50%) translateY(0);
   }
 
@@ -542,7 +845,8 @@
 }
 
 @keyframes starTwinkle {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.25;
     transform: scale(0.7);
   }
@@ -563,10 +867,21 @@
   }
 }
 
+@keyframes galaxyAmbient {
+  from {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
 
-/* =========================================
+  to {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* =====================================================
    TABLET RESPONSIVE
-========================================= */
+===================================================== */
 
 @media (max-width: 900px) {
 
@@ -576,6 +891,7 @@
 
   .consultation-form-container {
     grid-template-columns: 1fr 0.85fr;
+
     gap: 25px;
     padding: 28px;
   }
@@ -602,30 +918,38 @@
   .galaxy-caption h3 {
     font-size: 27px;
   }
-
 }
 
-
-/* =========================================
+/* =====================================================
    MOBILE RESPONSIVE
-========================================= */
+===================================================== */
 
 @media (max-width: 650px) {
 
   .consultation-form-section {
     padding: 45px 14px;
+
+    background-attachment: scroll;
+    background-position: center center;
   }
 
   .consultation-form-container {
     grid-template-columns: 1fr;
 
-    padding: 23px 17px;
+    padding: 25px 17px;
 
     gap: 30px;
+
+    border-radius: 15px;
+  }
+
+  .form-heading {
+    margin-bottom: 22px;
   }
 
   .form-heading h2 {
     font-size: 25px;
+    line-height: 1.55;
   }
 
   .form-heading p {
@@ -678,18 +1002,16 @@
   .galaxy-caption h3 {
     font-size: 26px;
   }
-
 }
 
-
-/* =========================================
+/* =====================================================
    SMALL MOBILE
-========================================= */
+===================================================== */
 
 @media (max-width: 380px) {
 
   .consultation-form-container {
-    padding: 19px 13px;
+    padding: 20px 13px;
   }
 
   .form-heading h2 {
@@ -714,25 +1036,30 @@
     font-size: 23px;
   }
 
+  .galaxy-caption p {
+    font-size: 12px;
+  }
 }
 
-
-/* =========================================
+/* =====================================================
    ACCESSIBILITY
-========================================= */
+===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
   .galaxy-orbit,
   .galaxy-core,
   .galaxy-star,
-  .galaxy-nebula {
+  .galaxy-nebula,
+  .consultation-galaxy::before {
     animation: none !important;
   }
 
   .consultation-submit-btn,
-  .consultation-submit-btn span {
+  .consultation-submit-btn span,
+  .kundli-form input,
+  .kundli-form select,
+  .kundli-form textarea {
     transition: none;
   }
-
 }

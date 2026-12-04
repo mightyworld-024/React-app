@@ -2,6 +2,7 @@
    ASTRO MITRA — PREMIUM COSMIC SERVICES
    Compact Cards + Cosmic Banner Background
 ===================================================== */
+
 .astro-services-section {
   position: relative;
   isolation: isolate;
@@ -36,7 +37,6 @@
   position: relative;
   z-index: 2;
 }
-
 
 /* MOBILE */
 
@@ -174,7 +174,7 @@
 }
 
 /* =====================================================
-   SERVICES GRID
+   SERVICES GRID — 4 COLUMNS ON DESKTOP
 ===================================================== */
 
 .astro-services-grid {
@@ -185,7 +185,7 @@
 
   margin: 0 auto;
 
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px 17px;
 }
 
@@ -720,6 +720,11 @@
     transition: none;
   }
 }
+
+/* =====================================================
+   MOBILE BACKGROUND FIX
+===================================================== */
+
 @media (max-width: 768px) {
   .astro-services-section {
     background-attachment: scroll;

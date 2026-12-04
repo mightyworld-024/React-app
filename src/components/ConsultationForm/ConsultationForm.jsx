@@ -1,8 +1,6 @@
-
 import './ConsultationForm.css';
 
 function ConsultationForm() {
-
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -38,7 +36,7 @@ Sent via Astro Mitra Website
 
     const whatsappURL = `https://wa.me/919315617614?text=${encodeURIComponent(message)}`;
 
-    window.open(whatsappURL, '_blank');
+    window.open(whatsappURL, '_blank', 'noopener,noreferrer');
     form.reset();
   };
 
@@ -47,12 +45,11 @@ Sent via Astro Mitra Website
 
       <div className="consultation-form-container">
 
-        {/* LEFT SIDE - CONSULTATION FORM */}
+        {/* LEFT SIDE — CONSULTATION FORM */}
 
         <div className="consultation-form-left">
 
           <div className="form-heading">
-
             <span className="form-eyebrow">
               ASTRO MITRA
             </span>
@@ -64,7 +61,6 @@ Sent via Astro Mitra Website
             <p>
               सही मार्गदर्शन के लिए आज ही अपनी जानकारी साझा करें
             </p>
-
           </div>
 
           <form className="kundli-form" onSubmit={handleSubmit}>
@@ -73,6 +69,7 @@ Sent via Astro Mitra Website
               type="text"
               placeholder="नाम *"
               name="name"
+              autoComplete="name"
               required
             />
 
@@ -98,6 +95,7 @@ Sent via Astro Mitra Website
               type="text"
               placeholder="जन्म स्थान *"
               name="birthPlace"
+              autoComplete="address-level2"
               required
             />
 
@@ -108,11 +106,11 @@ Sent via Astro Mitra Website
               pattern="[0-9]{10}"
               maxLength="10"
               inputMode="numeric"
+              autoComplete="tel-national"
               required
             />
 
             <select name="topic" defaultValue="" required>
-
               <option value="" disabled>
                 किस विषय में परामर्श चाहिए? *
               </option>
@@ -144,7 +142,6 @@ Sent via Astro Mitra Website
               <option value="अन्य">
                 अन्य
               </option>
-
             </select>
 
             <textarea
@@ -154,23 +151,12 @@ Sent via Astro Mitra Website
             />
 
             <button
-  type="button"
-  className="consultation-submit-btn"
-  onClick={() => {
-    const message = encodeURIComponent(
-      "Namaste, mujhe consultation book karni hai."
-    );
-
-    window.open(
-      `https://wa.me/919315617614?text=${message}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
-  }}
->
-  Book Consultation
-  <span> → </span>
-</button>
+              type="submit"
+              className="consultation-submit-btn"
+            >
+              Book Consultation
+              <span>→</span>
+            </button>
 
             <div className="form-privacy">
               <span>🔒</span>
@@ -178,18 +164,13 @@ Sent via Astro Mitra Website
             </div>
 
           </form>
-
         </div>
 
-
-        {/* RIGHT SIDE - GALAXY EFFECT */}
+        {/* RIGHT SIDE — COSMIC GALAXY */}
 
         <div className="consultation-galaxy">
 
-          {/* STARS */}
-
           <div className="galaxy-stars">
-
             {Array.from({ length: 45 }).map((_, i) => (
               <span
                 key={i}
@@ -201,16 +182,9 @@ Sent via Astro Mitra Website
                 }}
               />
             ))}
-
           </div>
 
-
-          {/* NEBULA */}
-
           <div className="galaxy-nebula"></div>
-
-
-          {/* ORBIT SYSTEM */}
 
           <div className="galaxy-orbit orbit-one">
             <span className="orbit-planet planet-one"></span>
@@ -224,17 +198,11 @@ Sent via Astro Mitra Website
             <span className="orbit-planet planet-three"></span>
           </div>
 
-
-          {/* CENTRAL GALAXY */}
-
           <div className="galaxy-core">
             <div className="galaxy-core-inner">
               <span>✦</span>
             </div>
           </div>
-
-
-          {/* GALAXY TEXT */}
 
           <div className="galaxy-caption">
 
