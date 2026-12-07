@@ -1,178 +1,333 @@
 
+/* =========================================
+   ASTRO MITRA — FAQ SECTION
+   Premium Cosmic Galaxy | Navy + Gold
+========================================= */
+
 .faq-section {
+  --faq-bg: #050b15;
+  --faq-panel: #0c1727;
+  --faq-panel-light: #111e30;
+  --faq-gold: #e7b84e;
+  --faq-light-gold: #f7d58a;
+  --faq-text: #f5ead8;
+  --faq-muted: #b7c1d0;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
   width: 100%;
   box-sizing: border-box;
-  padding: 65px 4%;
+  padding: 85px 4%;
+
+  color: var(--faq-text);
   background:
     radial-gradient(
-      circle at 85% 20%,
-      rgba(30, 52, 85, 0.2),
+      ellipse at 12% 15%,
+      rgba(34, 62, 105, 0.17),
       transparent 35%
     ),
-    #050b15;
-  color: #fff;
-/* MAIN SECTION */
-
-.faq-section {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 75px 4%;
-  background: #050b15;
-  color: #fff;
-  overflow: hidden;
+    radial-gradient(
+      ellipse at 90% 85%,
+      rgba(178, 126, 42, 0.07),
+      transparent 30%
+    ),
+    var(--faq-bg);
 }
 
+/* =========================================
+   GALAXY BACKGROUND
+========================================= */
+
+.faq-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  opacity: 0.55;
+
+  background-image:
+    radial-gradient(1px 1px at 8% 18%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 22% 72%, #e7b84e 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 43% 30%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 61% 80%, #fff 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 82% 22%, #e7b84e 50%, transparent 100%),
+    radial-gradient(1px 1px at 94% 65%, #fff 50%, transparent 100%);
+
+  background-size:
+    230px 230px,
+    290px 290px,
+    320px 320px,
+    260px 260px,
+    350px 350px,
+    300px 300px;
+
+  animation: faqStarDrift 35s linear infinite;
+}
+
+.faq-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(32, 55, 91, 0.16),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 0% 100%,
+      rgba(214, 174, 98, 0.045),
+      transparent 40%
+    );
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
 .faq-container {
+  position: relative;
+  z-index: 2;
+
   width: 100%;
-  max-width: 1550px;
+  max-width: 1450px;
   margin: 0 auto;
 }
 
-/* TWO COLUMN LAYOUT */
+/* =========================================
+   TWO COLUMN LAYOUT
+========================================= */
 
 .faq-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+
   align-items: center;
-  gap: 55px;
+  gap: 65px;
 }
 
-/* LEFT COSMOS */
+/* =========================================
+   LEFT — COSMIC VISUAL
+========================================= */
 
 .faq-cosmos {
   position: relative;
+  isolation: isolate;
+
   width: 100%;
-  min-height: 510px;
+  min-height: 530px;
 
   display: flex;
   justify-content: center;
   align-items: center;
 
   overflow: hidden;
-  isolation: isolate;
+  border-radius: 18px;
 
-  border-radius: 15px;
-  border: 1px solid rgba(205, 159, 66, 0.2);
+  border: 1px solid rgba(214, 174, 98, 0.24);
 
   background:
     radial-gradient(
-      ellipse at center,
-      #17243b 0%,
-      #0b1424 48%,
-      #050b15 85%
+      circle at 50% 48%,
+      rgba(32, 51, 82, 0.95) 0%,
+      rgba(14, 27, 46, 0.94) 38%,
+      rgba(7, 14, 27, 0.98) 75%
     );
 
-  transition: border-color 0.4s ease;
+  box-shadow:
+    0 25px 65px rgba(0, 0, 0, 0.28),
+    inset 0 0 60px rgba(31, 54, 91, 0.12);
+
+  transition:
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
 }
 
 .faq-cosmos:hover {
-  border-color: rgba(237, 190, 83, 0.7);
+  border-color: rgba(231, 184, 78, 0.65);
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.38),
+    0 0 35px rgba(214, 174, 98, 0.08),
+    inset 0 0 70px rgba(31, 54, 91, 0.2);
 }
 
-/* GOLDEN GLOW */
+/* COSMIC STARS */
+
+.faq-cosmos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(1px 1px at 12% 15%, #fff 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 25% 70%, #f7d58a 50%, transparent 100%),
+    radial-gradient(1px 1px at 75% 20%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 85% 75%, #fff 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 65% 55%, #e7b84e 50%, transparent 100%);
+
+  background-size:
+    150px 150px,
+    190px 190px,
+    220px 220px,
+    170px 170px,
+    250px 250px;
+
+  opacity: 0.65;
+}
+
+/* AMBIENT LIGHT */
 
 .cosmos-glow {
   position: absolute;
-  width: 260px;
-  height: 260px;
+  z-index: 0;
+
+  width: 280px;
+  height: 280px;
 
   border-radius: 50%;
-  background: #d99c35;
 
-  opacity: 0.13;
-  filter: blur(85px);
+  background: #c58b32;
+  opacity: 0.12;
 
-  transition: 0.6s ease;
+  filter: blur(90px);
+
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
 }
 
 .faq-cosmos:hover .cosmos-glow {
-  opacity: 0.35;
-  transform: scale(1.4);
+  opacity: 0.23;
+  transform: scale(1.25);
 }
 
-/* ORBIT RINGS */
+/* =========================================
+   ORBIT RINGS
+========================================= */
 
 .zodiac-orbit {
   position: absolute;
+  z-index: 1;
+
   border: 1px solid rgba(222, 174, 76, 0.25);
   border-radius: 50%;
+
   pointer-events: none;
-  transition: 0.5s ease;
+
+  transition:
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
 }
 
 .orbit-one {
   width: 420px;
   height: 420px;
-  animation: orbitRotate 45s linear infinite;
+
+  border-color: rgba(222, 174, 76, 0.28);
+
+  animation: orbitRotate 55s linear infinite;
 }
 
 .orbit-two {
   width: 340px;
   height: 340px;
+
   border-style: dashed;
-  animation: orbitRotate 35s linear infinite reverse;
+  border-color: rgba(222, 174, 76, 0.24);
+
+  animation: orbitRotate 40s linear infinite reverse;
 }
 
 .orbit-three {
   width: 245px;
   height: 245px;
+
   border-color: rgba(245, 194, 86, 0.4);
+
+  box-shadow:
+    0 0 25px rgba(214, 174, 98, 0.045),
+    inset 0 0 25px rgba(214, 174, 98, 0.035);
 }
 
 .faq-cosmos:hover .zodiac-orbit {
-  border-color: rgba(255, 204, 105, 0.75);
+  border-color: rgba(255, 211, 127, 0.65);
+  box-shadow: 0 0 18px rgba(214, 174, 98, 0.08);
 }
 
-/* CONSTELLATION */
+/* =========================================
+   CONSTELLATION
+========================================= */
 
 .constellation {
   position: absolute;
+  z-index: 2;
+
   width: 390px;
   height: 390px;
+
   border-radius: 50%;
-  z-index: 2;
+  pointer-events: none;
 }
 
 .constellation-lines {
   position: absolute;
   inset: 0;
+
   width: 100%;
   height: 100%;
+
   overflow: visible;
 }
 
 .constellation-line {
-  stroke: rgba(224, 175, 79, 0.3);
-  stroke-width: 0.35;
-  stroke-dasharray: 2 3;
-  transition: 0.5s ease;
+  stroke: rgba(224, 175, 79, 0.35);
+  stroke-width: 0.4;
+  stroke-dasharray: 2 4;
+
+  transition:
+    stroke 0.5s ease,
+    stroke-width 0.5s ease;
 }
 
 .faq-cosmos:hover .constellation-line {
-  stroke: rgba(255, 207, 115, 0.95);
+  stroke: rgba(255, 207, 115, 0.8);
   stroke-width: 0.55;
-  stroke-dasharray: 3 2;
 }
 
-/* STARS */
+/* =========================================
+   STARS
+========================================= */
 
 .star {
   position: absolute;
+
   width: 7px;
   height: 7px;
 
   transform: translate(-50%, -50%);
 
-  background: #ffd77b;
+  background: #ffdf91;
   border-radius: 50%;
 
   box-shadow:
-    0 0 10px #eeb84e,
-    0 0 20px rgba(238, 184, 78, 0.6);
+    0 0 8px #eeb84e,
+    0 0 18px rgba(238, 184, 78, 0.65);
 
-  animation: starPulse 2.5s ease-in-out infinite alternate;
+  animation: starPulse 2.8s ease-in-out infinite alternate;
 
-  transition: 0.4s ease;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
 }
 
 .star-2,
@@ -194,63 +349,82 @@
 }
 
 .faq-cosmos:hover .star {
-  transform: translate(-50%, -50%) scale(1.8);
-  background: #fff3c4;
+  transform: translate(-50%, -50%) scale(1.6);
 
   box-shadow:
-    0 0 15px #ffd77b,
-    0 0 30px #eeb84e,
-    0 0 45px rgba(238, 184, 78, 0.5);
+    0 0 12px #ffd77b,
+    0 0 25px #eeb84e;
 }
 
-/* CENTER SYMBOL */
+/* =========================================
+   CENTER SYMBOL
+========================================= */
 
 .cosmos-center {
   position: relative;
   z-index: 3;
-  text-align: center;
-  color: #f4c565;
 
-  transition: 0.5s ease;
+  text-align: center;
+  color: var(--faq-light-gold);
+
+  transition: transform 0.5s ease;
 }
 
 .cosmos-symbol {
   display: block;
-  font-size: 28px;
+
+  margin-bottom: 8px;
+
+  color: #f5d58c;
+  font-size: 25px;
+
+  text-shadow: 0 0 18px rgba(231, 184, 78, 0.6);
 }
 
 .cosmos-center div {
   font-size: 85px;
   font-weight: 400;
+  line-height: 1.2;
+
+  color: #f5cc70;
 
   text-shadow:
-    0 0 15px rgba(240, 186, 76, 0.5),
-    0 0 35px rgba(240, 186, 76, 0.3);
+    0 0 15px rgba(240, 186, 76, 0.45),
+    0 0 35px rgba(240, 186, 76, 0.25);
 }
 
 .cosmos-center p {
   color: #e5c88e;
-  font-size: 13px;
-  letter-spacing: 2px;
-  margin: 5px 0;
+
+  font-size: 12px;
+  letter-spacing: 3px;
+
+  margin: 8px 0 0;
 }
 
 .faq-cosmos:hover .cosmos-center {
-  transform: scale(1.08);
+  transform: scale(1.055);
 }
 
 /* BOTTOM CAPTION */
 
 .cosmos-caption {
   position: absolute;
-  bottom: 32px;
+  z-index: 3;
 
-  color: #a88c5a;
+  bottom: 30px;
+
+  color: rgba(231, 184, 78, 0.75);
+
   font-size: 10px;
+  font-weight: 600;
   letter-spacing: 4px;
+  text-transform: uppercase;
 }
 
-/* RIGHT FAQ CONTENT */
+/* =========================================
+   RIGHT — FAQ CONTENT
+========================================= */
 
 .faq-content {
   width: 100%;
@@ -258,121 +432,294 @@
 }
 
 .faq-heading {
-  margin-bottom: 27px;
+  position: relative;
+  margin-bottom: 30px;
 }
 
 .faq-heading > span {
-  color: #e7b84e;
+  display: inline-block;
+
+  color: var(--faq-gold);
+
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
 }
 
 .faq-heading h2 {
-  color: #f5cc70;
-  font-size: 32px;
-  margin: 8px 0 3px;
+  color: var(--faq-light-gold);
+
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 650;
+  line-height: 1.3;
+
+  margin: 9px 0 8px;
+
+  text-shadow: 0 0 22px rgba(214, 174, 98, 0.12);
 }
 
 .faq-heading p {
-  color: #bdc5d1;
+  color: var(--faq-muted);
+
   font-size: 14px;
+  line-height: 1.7;
+
   margin: 0;
 }
 
-/* FAQ LIST */
+/* SMALL GOLD DIVIDER */
+
+.faq-heading::after {
+  content: "";
+
+  display: block;
+
+  width: 75px;
+  height: 2px;
+
+  margin-top: 18px;
+
+  background: linear-gradient(
+    90deg,
+    #e7b84e,
+    rgba(231, 184, 78, 0)
+  );
+}
+
+/* =========================================
+   FAQ LIST
+========================================= */
 
 .faq-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+
+  gap: 12px;
   width: 100%;
 }
 
-/* FAQ CARD */
+/* =========================================
+   FAQ CARD
+========================================= */
 
 .faq-item {
+  position: relative;
+  isolation: isolate;
+
   width: 100%;
   box-sizing: border-box;
 
-  background: linear-gradient(
-    120deg,
-    #0d1929,
-    #080f1c
-  );
-
-  border: 1px solid #51452e;
-  border-radius: 9px;
   overflow: hidden;
 
-  transition: border-color 0.3s ease;
+  background:
+    linear-gradient(
+      115deg,
+      rgba(17, 30, 48, 0.96),
+      rgba(8, 16, 29, 0.98)
+    );
+
+  border: 1px solid rgba(214, 174, 98, 0.22);
+  border-radius: 11px;
+
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
 }
 
-.faq-item:hover,
+/* SUBTLE GOLD LIGHT */
+
+.faq-item::before {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  top: 0;
+  left: -100%;
+
+  width: 70%;
+  height: 100%;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(231, 184, 78, 0.055),
+    transparent
+  );
+
+  transition: left 0.65s ease;
+}
+
+.faq-item:hover::before {
+  left: 130%;
+}
+
+/* HOVER AND ACTIVE */
+
+.faq-item:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(231, 184, 78, 0.52);
+
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.25),
+    0 0 18px rgba(214, 174, 98, 0.055);
+}
+
 .faq-item.active {
-  border-color: #d5a642;
+  border-color: rgba(231, 184, 78, 0.7);
+
+  background:
+    linear-gradient(
+      115deg,
+      rgba(21, 34, 53, 0.98),
+      rgba(9, 17, 31, 0.99)
+    );
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.25),
+    inset 3px 0 0 rgba(231, 184, 78, 0.75);
 }
 
-/* QUESTION BUTTON */
+/* =========================================
+   QUESTION BUTTON
+========================================= */
 
 .faq-question {
+  position: relative;
+
   width: 100%;
-  min-height: 53px;
-  padding: 13px 17px;
+  min-height: 60px;
+
+  padding: 16px 19px;
 
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
+  gap: 18px;
 
   background: transparent;
   border: none;
 
-  color: #f0e7d7;
+  color: #eee6d9;
+
   text-align: left;
   font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.5;
 
   cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    padding 0.3s ease;
 }
 
 .faq-question:hover {
-  color: #f5cc70;
+  color: var(--faq-light-gold);
 }
+
+.faq-item.active .faq-question {
+  color: var(--faq-light-gold);
+}
+
+/* =========================================
+   PLUS / MINUS TOGGLE
+========================================= */
 
 .faq-toggle {
+  position: relative;
   flex-shrink: 0;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  width: 29px;
+  height: 29px;
 
-  color: #efbd4d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--faq-light-gold);
+
+  border: 1px solid rgba(231, 184, 78, 0.45);
+  border-radius: 50%;
+
+  background: rgba(231, 184, 78, 0.055);
+
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
 }
 
-/* ANSWER ANIMATION */
+.faq-item:hover .faq-toggle {
+  border-color: var(--faq-gold);
+}
+
+.faq-item.active .faq-toggle {
+  transform: rotate(45deg);
+
+  color: #101827;
+  background: var(--faq-light-gold);
+  border-color: var(--faq-light-gold);
+
+  box-shadow: 0 0 14px rgba(231, 184, 78, 0.22);
+}
+
+/* =========================================
+   ANSWER ANIMATION
+========================================= */
 
 .faq-answer-wrapper {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.3s ease;
+
+  transition: grid-template-rows 0.38s ease;
+}
+
+.faq-item.active .faq-answer-wrapper {
+  grid-template-rows: 1fr;
 }
 
 .faq-answer-inner {
+  min-height: 0;
   overflow: hidden;
 }
 
 .faq-answer-inner p {
   color: #b9c3d0;
-  font-size: 13px;
-  line-height: 1.8;
 
-  padding: 0 17px 15px;
+  font-size: 13px;
+  line-height: 1.85;
+
+  padding: 0 19px 18px;
   margin: 0;
+
+  opacity: 0;
+  transform: translateY(-5px);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
 }
 
-/* ANIMATIONS */
+.faq-item.active .faq-answer-inner p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
 
 @keyframes orbitRotate {
   from {
@@ -386,7 +733,7 @@
 
 @keyframes starPulse {
   from {
-    opacity: 0.5;
+    opacity: 0.45;
   }
 
   to {
@@ -394,80 +741,149 @@
   }
 }
 
-/* TABLET */
-
-@media (max-width: 1000px) {
-
-  .faq-layout {
-    gap: 30px;
+@keyframes faqStarDrift {
+  from {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0;
   }
 
-  .faq-cosmos {
-    min-height: 420px;
-  }
-
-  .orbit-one {
-    width: 340px;
-    height: 340px;
-  }
-
-  .orbit-two {
-    width: 275px;
-    height: 275px;
-  }
-
-  .orbit-three {
-    width: 205px;
-    height: 205px;
-  }
-
-  .constellation {
-    transform: scale(0.82);
-  }
-
-  .faq-question {
-    font-size: 12px;
+  to {
+    background-position:
+      230px 230px,
+      -290px 290px,
+      320px -320px,
+      -260px 260px,
+      350px -350px,
+      -300px -300px;
   }
 }
 
-/* MOBILE */
+/* =========================================
+   LARGE TABLETS
+========================================= */
 
-@media (max-width: 650px) {
-
+@media (max-width: 1100px) {
   .faq-section {
-    padding: 45px 16px;
+    padding: 70px 4%;
   }
 
   .faq-layout {
-    grid-template-columns: 1fr;
     gap: 35px;
   }
 
   .faq-cosmos {
-    min-height: 330px;
+    min-height: 440px;
   }
 
   .orbit-one {
-    width: 290px;
-    height: 290px;
+    width: 350px;
+    height: 350px;
   }
 
   .orbit-two {
-    width: 230px;
-    height: 230px;
+    width: 285px;
+    height: 285px;
   }
 
   .orbit-three {
-    width: 170px;
-    height: 170px;
+    width: 215px;
+    height: 215px;
   }
 
   .constellation {
-    transform: scale(0.72);
+    transform: scale(0.85);
   }
 
   .cosmos-center div {
-    font-size: 65px;
+    font-size: 72px;
+  }
+}
+
+/* =========================================
+   TABLET / SMALL LAPTOP
+========================================= */
+
+@media (max-width: 850px) {
+  .faq-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .faq-cosmos {
+    min-height: 390px;
+    max-width: 650px;
+    margin: 0 auto;
+  }
+
+  .faq-content {
+    max-width: 750px;
+    margin: 0 auto;
+  }
+
+  .faq-heading h2 {
+    font-size: 30px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .faq-section {
+    padding: 50px 16px;
+  }
+
+  .faq-layout {
+    gap: 35px;
+  }
+
+  .faq-cosmos {
+    min-height: 320px;
+    border-radius: 13px;
+  }
+
+  .orbit-one {
+    width: 285px;
+    height: 285px;
+  }
+
+  .orbit-two {
+    width: 225px;
+    height: 225px;
+  }
+
+  .orbit-three {
+    width: 165px;
+    height: 165px;
+  }
+
+  .constellation {
+    transform: scale(0.68);
+  }
+
+  .cosmos-center div {
+    font-size: 62px;
+  }
+
+  .cosmos-center p {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .cosmos-caption {
+    bottom: 22px;
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .faq-heading {
+    margin-bottom: 23px;
   }
 
   .faq-heading h2 {
@@ -478,166 +894,88 @@
     font-size: 13px;
   }
 
+  .faq-list {
+    gap: 10px;
+  }
+
   .faq-question {
-    min-height: 48px;
-    padding: 11px 13px;
+    min-height: 54px;
+    padding: 13px 14px;
     font-size: 12px;
+    gap: 12px;
+  }
+
+  .faq-toggle {
+    width: 26px;
+    height: 26px;
   }
 
   .faq-answer-inner p {
     font-size: 12px;
-    padding: 0 13px 13px;
+    line-height: 1.75;
+    padding: 0 14px 15px;
   }
 }
 
-/* REDUCED MOTION ACCESSIBILITY */
+/* =========================================
+   SMALL MOBILE
+========================================= */
 
-@media (prefers-reduced-motion: reduce) {
-
-  .zodiac-orbit,
-  .star {
-    animation: none;
-  }
-
-  .faq-answer-wrapper {
-    transition: none;
-  }
-}
-
-}
-
-.faq-container {
-  width: 100%;
-  max-width: 1550px;
-  margin: auto;
-}
-
-.faq-heading {
-  margin-bottom: 25px;
-}
-
-.faq-heading > span {
-  color: #e7b84e;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
-}
-
-.faq-heading h2 {
-  color: #f5cc70;
-  font-size: 32px;
-  margin: 8px 0 3px;
-}
-
-.faq-heading p {
-  color: #bdc5d1;
-  font-size: 14px;
-  margin: 0;
-}
-
-.faq-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 1000px;
-}
-
-.faq-item {
-  background: linear-gradient(
-    120deg,
-    #0d1929,
-    #080f1c
-  );
-
-  border: 1px solid #51452e;
-  border-radius: 9px;
-  overflow: hidden;
-
-  transition: border-color 0.3s ease;
-}
-
-.faq-item.active {
-  border-color: #d5a642;
-}
-
-.faq-question {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 17px;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-
-  background: transparent;
-  border: none;
-
-  color: #f0e7d7;
-  text-align: left;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
-
-  cursor: pointer;
-}
-
-.faq-toggle {
-  flex-shrink: 0;
-  color: #efbd4d;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.faq-answer-wrapper {
-  display: grid;
-  transition: grid-template-rows 0.3s ease;
-}
-
-.faq-answer-inner {
-  overflow: hidden;
-}
-
-.faq-answer-inner p {
-  color: #b9c3d0;
-  font-size: 13px;
-  line-height: 1.8;
-
-  padding: 0 17px 15px;
-  margin: 0;
-}
-
-/* Hover */
-
-.faq-question:hover {
-  color: #f5cc70;
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
+@media (max-width: 380px) {
   .faq-section {
-    padding: 45px 16px;
+    padding: 42px 13px;
+  }
+
+  .faq-cosmos {
+    min-height: 285px;
+  }
+
+  .orbit-one {
+    width: 250px;
+    height: 250px;
+  }
+
+  .orbit-two {
+    width: 200px;
+    height: 200px;
+  }
+
+  .orbit-three {
+    width: 150px;
+    height: 150px;
+  }
+
+  .cosmos-center div {
+    font-size: 55px;
   }
 
   .faq-heading h2 {
-    font-size: 27px;
+    font-size: 24px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-section::before,
+  .zodiac-orbit,
+  .star {
+    animation: none !important;
   }
 
-  .faq-question {
-    min-height: 46px;
-    padding: 11px 13px;
-    font-size: 12px;
+  .faq-item,
+  .faq-item::before,
+  .faq-toggle,
+  .faq-answer-wrapper,
+  .faq-answer-inner p,
+  .cosmos-glow,
+  .cosmos-center {
+    transition: none !important;
   }
 
-  .faq-answer-inner p {
-    font-size: 12px;
-    padding: 0 13px 13px;
-  }
-
-  .faq-list {
-    gap: 9px;
+  .faq-item:hover {
+    transform: none;
   }
 }

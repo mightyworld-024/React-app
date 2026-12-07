@@ -557,9 +557,9 @@
   color: #160f09;
 
   background: linear-gradient(
-    110deg,
+    140deg,
     #d8a94f,
-    #ffe2a0
+    #3c2a00
   );
 
   font-size: 12px;
@@ -576,7 +576,7 @@
   transform: translateY(-3px);
 
   box-shadow:
-    0 8px 24px rgba(222, 174, 79, 0.25);
+    0 8px 24px rgba(200, 136, 7, 0.25);
 }
 
 

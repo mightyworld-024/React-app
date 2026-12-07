@@ -1,4 +1,6 @@
+
 import "./Footer.css";
+
 import {
   Phone,
   Mail,
@@ -11,17 +13,15 @@ import {
   MessageCircle
 } from 'lucide-react';
 
-import './Footer.css';
-
 // CONTACT DETAILS
 const contactDetails = {
-  phone: '+91 93156 17614',
+  phone: '+91 80530 17614',
+  whatsapp: '918053017614',
   email: 'info@astromitraindia.com',
   location: 'Haryana, India'
 };
 
 // SOCIAL MEDIA LINKS
-
 const socialLinks = {
   website: '#',
   instagram: '#',
@@ -29,7 +29,6 @@ const socialLinks = {
 };
 
 // FOOTER LINKS
-
 const footerLinks = {
   quick: [
     { name: 'Home', href: '#home' },
@@ -53,9 +52,9 @@ const footerLinks = {
 };
 
 // WHATSAPP LINK
-
-const whatsappLink =
-  'https://wa.me/919315617614?text=Hello%20Astro%20Mitra%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.';
+const whatsappLink = `https://wa.me/${contactDetails.whatsapp}?text=${encodeURIComponent(
+  'Hello Astro Mitra, I would like to know more about your services.'
+)}`;
 
 function Footer() {
   return (
@@ -64,11 +63,9 @@ function Footer() {
       <div className="footer-container">
 
         {/* MAIN FOOTER */}
-
         <div className="footer-main">
 
           {/* BRAND COLUMN */}
-
           <div className="footer-brand">
 
             <div className="footer-logo-icon">
@@ -89,7 +86,6 @@ function Footer() {
           </div>
 
           {/* QUICK LINKS */}
-
           <div className="footer-column">
 
             <h3>Quick Links</h3>
@@ -108,7 +104,6 @@ function Footer() {
           </div>
 
           {/* SERVICES */}
-
           <div className="footer-column">
 
             <h3>Services</h3>
@@ -127,7 +122,6 @@ function Footer() {
           </div>
 
           {/* CONTACT COLUMN */}
-
           <div className="footer-column footer-contact">
 
             <h3>Contact</h3>
@@ -148,7 +142,6 @@ function Footer() {
             </div>
 
             {/* WHATSAPP CONTACT BUTTON */}
-
             <a
               href={whatsappLink}
               className="footer-whatsapp"
@@ -169,27 +162,17 @@ function Footer() {
             </a>
 
             {/* SOCIAL MEDIA */}
-
             <div className="footer-socials">
 
-              <a
-                href={socialLinks.website}
-                aria-label="Website"
-              >
+              <a href={socialLinks.website} aria-label="Website">
                 <Globe size={17} />
               </a>
 
-              <a
-                href={socialLinks.instagram}
-                aria-label="Instagram"
-              >
+              <a href={socialLinks.instagram} aria-label="Instagram">
                 <Camera size={17} />
               </a>
 
-              <a
-                href={socialLinks.youtube}
-                aria-label="YouTube"
-              >
+              <a href={socialLinks.youtube} aria-label="YouTube">
                 <PlayCircle size={17} />
               </a>
 
@@ -200,11 +183,9 @@ function Footer() {
         </div>
 
         {/* DIVIDER */}
-
         <div className="footer-divider"></div>
 
         {/* LEGAL LINKS */}
-
         <div className="footer-legal">
 
           <a href="/privacy-policy">
@@ -226,7 +207,6 @@ function Footer() {
         </div>
 
         {/* DISCLAIMER */}
-
         <div className="footer-disclaimer">
 
           <p>
@@ -239,7 +219,6 @@ function Footer() {
         </div>
 
         {/* COPYRIGHT */}
-
         <div className="footer-copyright">
 
           © {new Date().getFullYear()} Astro Mitra.

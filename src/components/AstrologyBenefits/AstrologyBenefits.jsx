@@ -13,6 +13,9 @@ import {
 
 import './AstrologyBenefits.css';
 
+// WhatsApp Business Number
+const WHATSAPP_NUMBER = '918053017614';
+
 const benefits = [
   {
     icon: BriefcaseBusiness,
@@ -73,6 +76,9 @@ const benefits = [
 ];
 
 function AstrologyBenefits() {
+  const whatsappLink = (message) =>
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
   return (
     <section className="life-guidance-section" id="life-guidance">
 
@@ -104,7 +110,6 @@ function AstrologyBenefits() {
 
         </div>
 
-
         {/* BENEFITS GRID */}
 
         <div className="life-benefits-grid">
@@ -112,9 +117,8 @@ function AstrologyBenefits() {
           {benefits.map((item, index) => {
             const Icon = item.icon;
 
-            const message = encodeURIComponent(
-              `Namaste, mujhe ${item.title} ke sambandh mein jyotishiya paramarsh lena hai.`
-            );
+            const message =
+              `Namaste, mujhe ${item.title} ke sambandh mein jyotishiya paramarsh lena hai.`;
 
             return (
               <article
@@ -151,7 +155,6 @@ function AstrologyBenefits() {
 
                 </div>
 
-
                 {/* CONTENT */}
 
                 <div className="life-benefit-content">
@@ -161,7 +164,7 @@ function AstrologyBenefits() {
                   <p>{item.description}</p>
 
                   <a
-                    href={`https://wa.me/919315617614?text=${message}`}
+                    href={whatsappLink(message)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="life-benefit-link"
@@ -177,7 +180,6 @@ function AstrologyBenefits() {
           })}
 
         </div>
-
 
         {/* BOTTOM CTA */}
 
@@ -198,7 +200,9 @@ function AstrologyBenefits() {
           </div>
 
           <a
-            href="https://wa.me/919315617614?text=Namaste%2C%20mujhe%20vyaktigat%20paramarsh%20lena%20hai."
+            href={whatsappLink(
+              'Namaste, mujhe vyaktigat paramarsh lena hai.'
+            )}
             className="life-guidance-btn"
             target="_blank"
             rel="noopener noreferrer"

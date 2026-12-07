@@ -1,6 +1,9 @@
 
 import './ConsultationPackages.css';
 
+// WhatsApp Business Number
+const WHATSAPP_NUMBER = '918053017614';
+
 const packages = [
   {
     name: 'Basic Kundli',
@@ -46,20 +49,32 @@ const packages = [
 ];
 
 function ConsultationPackages() {
+
+  const whatsappLink = (packageName) => {
+    const message = `Namaste, main ${packageName} package book karna chahta hoon. Kripya mujhe pricing aur booking details batayein.`;
+
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  };
+
   return (
     <section className="consultation-packages" id="packages">
 
       <div className="packages-heading">
+
         <span className="packages-label">ASTRO MITRA</span>
+
         <h2>हमारे परामर्श पैकेज</h2>
+
         <p>
           अपनी आवश्यकताओं के अनुसार सही विकल्प चुनें
         </p>
+
       </div>
 
       <div className="packages-grid">
 
         {packages.map((item) => (
+
           <div className="package-card" key={item.name}>
 
             <h3>{item.name}</h3>
@@ -77,24 +92,27 @@ function ConsultationPackages() {
             </div>
 
             <ul className="package-features">
+
               {item.features.map((feature, i) => (
                 <li key={i}>
                   <span className="feature-check">✓</span>
                   {feature}
                 </li>
               ))}
+
             </ul>
 
             <a
-  href="https://wa.me/919315617614?text=Hi%2C%20I%20am%20interested%20in%20booking%20this%20package."
-  className="package-btn"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  Book Now
-</a>
+              href={whatsappLink(item.name)}
+              className="package-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Book Now
+            </a>
 
           </div>
+
         ))}
 
       </div>

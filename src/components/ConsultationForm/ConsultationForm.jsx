@@ -1,6 +1,10 @@
+
 import './ConsultationForm.css';
 
 function ConsultationForm() {
+
+  const WHATSAPP_NUMBER = '918053017614';
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -34,10 +38,9 @@ ${details || 'Not provided'}
 Sent via Astro Mitra Website
     `.trim();
 
-    const whatsappURL = `https://wa.me/919315617614?text=${encodeURIComponent(message)}`;
+    const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
     window.open(whatsappURL, '_blank', 'noopener,noreferrer');
-    form.reset();
   };
 
   return (
@@ -50,6 +53,7 @@ Sent via Astro Mitra Website
         <div className="consultation-form-left">
 
           <div className="form-heading">
+
             <span className="form-eyebrow">
               ASTRO MITRA
             </span>
@@ -61,6 +65,7 @@ Sent via Astro Mitra Website
             <p>
               सही मार्गदर्शन के लिए आज ही अपनी जानकारी साझा करें
             </p>
+
           </div>
 
           <form className="kundli-form" onSubmit={handleSubmit}>
@@ -111,6 +116,7 @@ Sent via Astro Mitra Website
             />
 
             <select name="topic" defaultValue="" required>
+
               <option value="" disabled>
                 किस विषय में परामर्श चाहिए? *
               </option>
@@ -142,6 +148,7 @@ Sent via Astro Mitra Website
               <option value="अन्य">
                 अन्य
               </option>
+
             </select>
 
             <textarea
@@ -164,6 +171,7 @@ Sent via Astro Mitra Website
             </div>
 
           </form>
+
         </div>
 
         {/* RIGHT SIDE — COSMIC GALAXY */}
@@ -171,6 +179,7 @@ Sent via Astro Mitra Website
         <div className="consultation-galaxy">
 
           <div className="galaxy-stars">
+
             {Array.from({ length: 45 }).map((_, i) => (
               <span
                 key={i}
@@ -182,6 +191,7 @@ Sent via Astro Mitra Website
                 }}
               />
             ))}
+
           </div>
 
           <div className="galaxy-nebula"></div>

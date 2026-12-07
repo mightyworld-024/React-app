@@ -43,13 +43,18 @@ function WhyChooseUs() {
 
       <div className="why-choose-container">
 
-        <div className="why-heading">
-          <span>ASTRO MITRA</span>
-          <h2>क्यों चुनें Astro Mitra?</h2>
-          <p>
-            आपके जीवन के महत्वपूर्ण निर्णयों के लिए विश्वसनीय ज्योतिषीय मार्गदर्शन
-          </p>
-        </div>
+        <div className="why-choose-heading">
+  <span className="heading-label">ASTRO MITRA</span>
+
+  <h2>
+    क्यों चुनें <span>Astro Mitra?</span>
+  </h2>
+
+  <p>
+    आपके जीवन के महत्वपूर्ण निर्णयों के लिए
+    विश्वसनीय ज्योतिषीय मार्गदर्शन।
+  </p>
+</div>
 
         <div className="why-choose-grid">
 

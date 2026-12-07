@@ -11,7 +11,7 @@ import './Contact.css';
 
 // WhatsApp Business Number
 const CONTACT = {
-  whatsapp: '919315617614'
+  whatsapp: '918053017614'
 };
 
 const contactOptions = [
@@ -20,41 +20,46 @@ const contactOptions = [
     subtitle: 'सीधे बात करें',
     icon: MessageCircle,
     className: 'contact-whatsapp',
-    message: 'Namaste, mujhe aapki astrology services ke baare mein jaankari chahiye.'
+    message:
+      'Namaste, mujhe aapki astrology services ke baare mein jaankari chahiye.'
   },
   {
     title: 'Call',
     subtitle: 'कॉल करें',
     icon: Phone,
     className: 'contact-call',
-    message: 'Namaste, main aapse astrology consultation ke liye baat karna chahta hoon.'
+    message:
+      'Namaste, main aapse astrology consultation ke liye baat karna chahta hoon.'
   },
   {
     title: 'Email',
     subtitle: 'ईमेल भेजें',
     icon: Mail,
     className: 'contact-email',
-    message: 'Namaste, mujhe apni problem ke liye jyotishiya margdarshan chahiye.'
+    message:
+      'Namaste, mujhe apni problem ke liye jyotishiya margdarshan chahiye.'
   },
   {
     title: 'Consultation Booking',
     subtitle: 'अपॉइंटमेंट बुक करें',
     icon: CalendarDays,
     className: 'contact-booking',
-    message: 'Namaste, main apni consultation appointment book karna chahta hoon. Kripya mujhe details batayein.'
+    message:
+      'Namaste, main apni consultation appointment book karna chahta hoon. Kripya mujhe details batayein.'
   }
 ];
 
 function Contact() {
+  const whatsappLink = (message) =>
+    `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(message)}`;
+
   return (
     <section className="contact-section" id="contact">
 
       <div className="contact-container">
 
         {/* HEADING */}
-
         <div className="contact-heading">
-
           <span>ASTRO MITRA</span>
 
           <h2>संपर्क करें</h2>
@@ -62,11 +67,9 @@ function Contact() {
           <p>
             अपनी समस्या पर ज्योतिषीय मार्गदर्शन लें
           </p>
-
         </div>
 
         {/* CONTACT CARDS */}
-
         <div className="contact-grid">
 
           {contactOptions.map((item) => {
@@ -74,7 +77,7 @@ function Contact() {
 
             return (
               <a
-                href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(item.message)}`}
+                href={whatsappLink(item.message)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`contact-card ${item.className}`}
@@ -101,11 +104,12 @@ function Contact() {
         </div>
 
         {/* BOTTOM CTA */}
-
         <div className="contact-actions">
 
           <a
-            href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Namaste, mujhe aapki astrology services ke baare mein jaankari chahiye.')}`}
+            href={whatsappLink(
+              'Namaste, mujhe aapki astrology services ke baare mein jaankari chahiye.'
+            )}
             target="_blank"
             rel="noopener noreferrer"
             className="contact-action whatsapp-action"
@@ -115,7 +119,9 @@ function Contact() {
           </a>
 
           <a
-            href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Namaste, main consultation book karna chahta hoon.')}`}
+            href={whatsappLink(
+              'Namaste, main consultation book karna chahta hoon.'
+            )}
             target="_blank"
             rel="noopener noreferrer"
             className="contact-action call-action"

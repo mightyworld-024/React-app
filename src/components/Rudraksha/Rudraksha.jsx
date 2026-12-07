@@ -1,6 +1,7 @@
+
 import './Rudraksha.css';
 
-const WHATSAPP_NUMBER = '919315617614';
+const WHATSAPP_NUMBER = '918053017614';
 
 const items = [
   {

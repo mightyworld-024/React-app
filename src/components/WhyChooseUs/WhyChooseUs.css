@@ -1,42 +1,45 @@
+
 /* =========================================
    ASTRO MITRA — WHY CHOOSE US
-   Cosmic Navy + Gold | Subtle Purple
+   Premium Cosmic Navy & Gold
 ========================================= */
 
 .why-choose-section {
-  --why-navy: #080d20;
-  --why-deep-navy: #050817;
-  --why-gold: #d6ae62;
-  --why-light-gold: #f5cc70;
-  --why-purple: #6842a0;
+  --navy: #070b17;
+  --navy-light: #101c2d;
+  --gold: #d9b568;
+  --gold-light: #f4d58d;
+  --white: #f7f3eb;
+  --muted: #aeb8c8;
 
   position: relative;
   isolation: isolate;
+  overflow: hidden;
 
   width: 100%;
   box-sizing: border-box;
-  padding: 75px 4%;
+  padding: 75px 4% 85px;
 
-  color: #ffffff;
+  color: var(--white);
 
-  background-color: var(--why-deep-navy);
+  background-color: var(--navy);
   background-image:
     linear-gradient(
-      180deg,
-      rgba(5, 8, 23, 0.38),
-      rgba(5, 8, 23, 0.58)
+      110deg,
+      rgba(5, 9, 20, 0.94),
+      rgba(7, 13, 27, 0.90)
     ),
     url("/images/astrology-services/AstrologyServicesbackground.png");
 
-  background-position: center center;
+  background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
   background-attachment: fixed;
-
-  overflow: hidden;
 }
 
-/* SUBTLE PURPLE AMBIENT GLOW */
+/* =========================================
+   COSMIC DETAILS
+========================================= */
 
 .why-choose-section::before {
   content: "";
@@ -49,246 +52,632 @@
 
   background:
     radial-gradient(
-      circle at 12% 20%,
-      rgba(104, 66, 160, 0.09),
-      transparent 35%
+      circle at 8% 15%,
+      rgba(217, 181, 104, 0.08),
+      transparent 27%
     ),
     radial-gradient(
-      circle at 88% 75%,
-      rgba(104, 66, 160, 0.07),
-      transparent 32%
+      circle at 92% 85%,
+      rgba(67, 99, 145, 0.10),
+      transparent 30%
     );
 }
-
-/* CONTAINER */
-
-.why-choose-container {
-  position: relative;
-  z-index: 1;
-
-  width: 90%;
-  max-width: 1550px;
-  margin: 0 auto;
-}
-
-/* SECTION HEADING */
-
-.why-choose-heading {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.why-choose-heading h2 {
-  margin: 0 0 12px;
-
-  font-size: clamp(30px, 3.5vw, 46px);
-  font-weight: 700;
-  line-height: 1.2;
-
-  color: var(--why-light-gold);
-
-  text-shadow: 0 3px 18px rgba(214, 174, 98, 0.16);
-}
-
-.why-choose-heading p {
-  max-width: 720px;
-  margin: 0 auto;
-
-  font-size: 15px;
-  line-height: 1.7;
-
-  color: rgba(255, 255, 255, 0.76);
-}
-
-/* CARDS GRID */
-
-.why-choose-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 20px;
-}
-
-/* INDIVIDUAL CARD */
-
-.why-card {
-  position: relative;
-  isolation: isolate;
-
-  min-height: 180px;
-  padding: 28px 22px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-
-  box-sizing: border-box;
-
-  background: linear-gradient(
-    145deg,
-    rgba(15, 25, 43, 0.94),
-    rgba(7, 13, 27, 0.96)
-  );
-
-  border: 1px solid rgba(214, 174, 98, 0.35);
-  border-radius: 12px;
-
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
-
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-
-  transition:
-    transform 0.35s ease,
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
-}
-
-/* SUBTLE CARD HIGHLIGHT */
-
-.why-card::before {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-
-  border-radius: inherit;
-  pointer-events: none;
-
-  background: linear-gradient(
-    135deg,
-    rgba(214, 174, 98, 0.06),
-    transparent 45%,
-    rgba(104, 66, 160, 0.035)
-  );
-
-  opacity: 0.8;
-}
-
-/* CARD HOVER */
-
-.why-card:hover {
-  transform: translateY(-6px);
-
-  border-color: rgba(245, 213, 138, 0.85);
-
-  box-shadow:
-    0 14px 30px rgba(0, 0, 0, 0.35),
-    0 0 18px rgba(214, 174, 98, 0.12);
-}
-
-/* CARD ICON */
-
-.why-card-icon {
-  width: 48px;
-  height: 48px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  margin-bottom: 17px;
-
-  color: var(--why-gold);
-
-  font-size: 30px;
-
-  transition:
-    transform 0.35s ease,
-    color 0.35s ease;
-}
-
-.why-card:hover .why-card-icon {
-  transform: translateY(-3px) scale(1.06);
-  color: var(--why-light-gold);
-}
-
-/* CARD TITLE */
-
-.why-card h3 {
-  margin: 0 0 10px;
-
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.35;
-
-  color: #f8e9c9;
-}
-
-/* CARD DESCRIPTION */
-
-.why-card p {
-  margin: 0;
-
-  font-size: 14px;
-  line-height: 1.7;
-
-  color: rgba(255, 255, 255, 0.72);
-}
-
-/* OPTIONAL STAR DETAILS */
 
 .why-choose-section::after {
   content: "";
 
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
 
   pointer-events: none;
-
-  opacity: 0.4;
+  opacity: 0.25;
 
   background-image:
-    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8) 50%, transparent 100%),
-    radial-gradient(1px 1px at 80% 30%, rgba(245,204,112,0.8) 50%, transparent 100%),
-    radial-gradient(1px 1px at 35% 75%, rgba(255,255,255,0.7) 50%, transparent 100%),
-    radial-gradient(1px 1px at 90% 85%, rgba(255,255,255,0.7) 50%, transparent 100%),
-    radial-gradient(1px 1px at 60% 55%, rgba(245,204,112,0.6) 50%, transparent 100%);
+    radial-gradient(1px 1px at 10% 20%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 30% 80%, #d9b568 50%, transparent 100%),
+    radial-gradient(1px 1px at 70% 15%, #fff 50%, transparent 100%),
+    radial-gradient(1px 1px at 90% 65%, #d9b568 50%, transparent 100%);
 
-  background-size:
-    260px 260px,
-    320px 320px,
-    280px 280px,
-    350px 350px,
-    300px 300px;
+  background-size: 230px 230px;
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.why-choose-container {
+  position: relative;
+  z-index: 1;
+
+  width: 90%;
+  max-width: 1380px;
+
+  margin: 0 auto;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.why-choose-heading {
+  position: relative;
+
+  margin-bottom: 38px;
+  text-align: left;
+}
+
+/* SMALL BRAND LABEL */
+
+.why-choose-heading > span,
+.why-choose-heading .heading-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 12px;
+
+  color: var(--gold);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.why-choose-heading > span::before,
+.why-choose-heading .heading-label::before {
+  content: "✦";
+  color: var(--gold-light);
+  font-size: 13px;
+}
+
+/* HEADING */
+
+.why-choose-heading h2 {
+  margin: 0 0 10px;
+
+  color: var(--white);
+
+  font-size: clamp(28px, 3vw, 39px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.why-choose-heading h2 span {
+  color: var(--gold-light);
+}
+
+/* DESCRIPTION */
+
+.why-choose-heading p {
+  max-width: 650px;
+
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* GOLD DIVIDER */
+
+.why-choose-heading::after {
+  content: "";
+
+  display: block;
+
+  width: 65px;
+  height: 2px;
+
+  margin-top: 19px;
+
+  background: linear-gradient(
+    90deg,
+    var(--gold),
+    transparent
+  );
+}
+
+/* =========================================
+   GRID
+========================================= */
+
+.why-choose-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+
+  counter-reset: why-card-counter;
+}
+
+/* =========================================
+   CARD
+========================================= */
+
+.why-card {
+  counter-increment: why-card-counter;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-width: 0;
+  min-height: 175px;
+
+  padding: 27px 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  text-align: center;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(17, 29, 45, 0.96),
+      rgba(9, 17, 30, 0.98)
+    );
+
+  border: 1px solid rgba(217, 181, 104, 0.30);
+  border-radius: 13px;
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* TOP GOLD ACCENT */
+
+.why-card::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 50%;
+
+  width: 48px;
+  height: 2px;
+
+  transform: translateX(-50%);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-light),
+    transparent
+  );
+
+  opacity: 0.75;
+}
+
+/* CARD NUMBER */
+
+.why-card::after {
+  content: counter(why-card-counter, decimal-leading-zero);
+
+  position: absolute;
+  top: 13px;
+  right: 15px;
+
+  color: rgba(217, 181, 104, 0.55);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   ICON WRAPPER
+========================================= */
+
+.why-card-icon {
+  position: relative;
+
+  width: 58px;
+  height: 58px;
+
+  margin-bottom: 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--gold-light);
+
+  background: linear-gradient(
+    145deg,
+    rgba(217, 181, 104, 0.13),
+    rgba(217, 181, 104, 0.035)
+  );
+
+  border: 1px solid rgba(217, 181, 104, 0.30);
+  border-radius: 17px;
+
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* LUCIDE / SVG ICON */
+
+.why-card-icon svg {
+  width: 27px;
+  height: 27px;
+
+  stroke: currentColor;
+  stroke-width: 1.65;
+
+  transition: transform 0.35s ease;
+}
+
+/* FONT ICON SUPPORT */
+
+.why-card-icon i {
+  font-size: 25px;
+}
+
+/* ICON HOVER */
+
+.why-card:hover .why-card-icon {
+  transform: translateY(-4px);
+
+  color: #fff0c7;
+
+  background: linear-gradient(
+    145deg,
+    rgba(217, 181, 104, 0.25),
+    rgba(217, 181, 104, 0.08)
+  );
+
+  box-shadow:
+    0 8px 22px rgba(217, 181, 104, 0.12);
+}
+
+.why-card:hover .why-card-icon svg {
+  transform: scale(1.08);
+}
+
+/* =========================================
+   CARD TITLE
+========================================= */
+
+.why-card h3 {
+  margin: 0;
+
+  color: var(--gold-light);
+
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  transition: color 0.3s ease;
+}
+
+.why-card:hover h3 {
+  color: #fff1ca;
+}
+
+/* =========================================
+   OPTIONAL CARD DESCRIPTION
+========================================= */
+
+.why-card p {
+  max-width: 290px;
+
+  margin: 9px 0 0;
+
+  color: var(--muted);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   CARD HOVER
+========================================= */
+
+.why-card:hover {
+  transform: translateY(-6px);
+
+  border-color: rgba(244, 213, 141, 0.75);
+
+  background: linear-gradient(
+    145deg,
+    #142238,
+    #0c1728
+  );
+
+  box-shadow:
+    0 17px 35px rgba(0, 0, 0, 0.30),
+    0 0 20px rgba(217, 181, 104, 0.07);
+}
+
+/* =========================================
+   BOTTOM DECORATIVE CTA
+========================================= */
+
+.why-choose-cta {
+  position: relative;
+
+  margin-top: 38px;
+  padding: 28px 20px;
+
+  text-align: center;
+
+  background: linear-gradient(
+    110deg,
+    rgba(18, 29, 46, 0.90),
+    rgba(10, 18, 31, 0.95)
+  );
+
+  border: 1px solid rgba(217, 181, 104, 0.28);
+  border-radius: 12px;
+}
+
+.why-choose-cta h3 {
+  margin: 0 0 9px;
+
+  color: var(--gold-light);
+
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.why-choose-cta p {
+  margin: 0 0 19px;
+
+  color: var(--muted);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.why-choose-cta a,
+.why-choose-cta button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 26px;
+
+  color: #17130b;
+
+  background: linear-gradient(
+    135deg,
+    #dcb45c,
+    #ffe5a0
+  );
+
+  border: none;
+  border-radius: 30px;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.why-choose-cta a:hover,
+.why-choose-cta button:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 8px 22px rgba(217, 181, 104, 0.20);
+}
+
+/* =========================================
+   ASTRO MITRA — PREMIUM SECTION HEADING
+========================================= */
+
+.why-choose-heading {
+  position: relative;
+  width: 100%;
+  margin-bottom: 38px;
+  text-align: left;
+}
+
+/* BRAND LABEL */
+
+.why-choose-heading > span,
+.why-choose-heading .heading-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 13px;
+
+  color: #d9b568;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+}
+
+/* GOLD STAR */
+
+.why-choose-heading > span::before,
+.why-choose-heading .heading-label::before {
+  content: "✦";
+
+  color: #f4d58d;
+  font-size: 13px;
+
+  text-shadow: 0 0 12px rgba(217, 181, 104, 0.5);
+}
+
+/* MAIN HEADING */
+
+.why-choose-heading h2 {
+  position: relative;
+
+  max-width: 850px;
+
+  margin: 0 0 11px;
+
+  color: #f7f2e8;
+
+  font-size: clamp(29px, 3.2vw, 42px);
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* GOLD HIGHLIGHT */
+
+.why-choose-heading h2 span {
+  color: #e8c77f;
+
+  background: linear-gradient(
+    110deg,
+    #d9b568 0%,
+    #ffe6a6 50%,
+    #c99e4e 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* SUBTITLE */
+
+.why-choose-heading p {
+  max-width: 650px;
+
+  margin: 0;
+
+  color: rgba(220, 225, 235, 0.78);
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: 0.15px;
+}
+
+/* DECORATIVE GOLD DIVIDER */
+
+.why-choose-heading::after {
+  content: "";
+
+  display: block;
+
+  width: 82px;
+  height: 2px;
+
+  margin-top: 19px;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    #f0ce82,
+    rgba(217, 181, 104, 0.08)
+  );
+
+  box-shadow: 0 0 12px rgba(217, 181, 104, 0.2);
 }
 
 /* TABLET */
 
-@media (max-width: 992px) {
-  .why-choose-section {
-    padding: 65px 4%;
+@media (max-width: 768px) {
+  .why-choose-heading {
+    margin-bottom: 30px;
   }
 
+  .why-choose-heading h2 {
+    font-size: 31px;
+  }
+
+  .why-choose-heading p {
+    font-size: 13px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .why-choose-heading {
+    margin-bottom: 25px;
+  }
+
+  .why-choose-heading > span,
+  .why-choose-heading .heading-label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    margin-bottom: 10px;
+  }
+
+  .why-choose-heading h2 {
+    font-size: 26px;
+    letter-spacing: -0.4px;
+    line-height: 1.35;
+  }
+
+  .why-choose-heading p {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .why-choose-heading::after {
+    width: 65px;
+    margin-top: 15px;
+  }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 950px) {
   .why-choose-container {
     width: 94%;
   }
 
   .why-choose-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 15px;
   }
 
   .why-card {
-    min-height: 175px;
-    padding: 25px 20px;
+    min-height: 170px;
   }
 }
 
-/* MOBILE */
+/* =========================================
+   MOBILE
+========================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
   .why-choose-section {
-    padding: 55px 5%;
-
-    /* Fixed backgrounds can behave inconsistently on mobile */
+    padding: 52px 5%;
     background-attachment: scroll;
-    background-position: center center;
   }
 
   .why-choose-container {
@@ -296,89 +685,105 @@
   }
 
   .why-choose-heading {
-    margin-bottom: 30px;
+    margin-bottom: 27px;
   }
 
   .why-choose-heading h2 {
-    font-size: 30px;
+    font-size: 27px;
   }
 
   .why-choose-heading p {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .why-choose-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-  }
-
-  .why-card {
-    min-height: 165px;
-    padding: 20px 15px;
-  }
-
-  .why-card-icon {
-    width: 40px;
-    height: 40px;
-    font-size: 26px;
-    margin-bottom: 12px;
-  }
-
-  .why-card h3 {
-    font-size: 16px;
-  }
-
-  .why-card p {
-    font-size: 13px;
-    line-height: 1.6;
-  }
-}
-
-/* SMALL MOBILE */
-
-@media (max-width: 480px) {
-  .why-choose-section {
-    padding: 45px 4%;
-  }
-
-  .why-choose-heading h2 {
-    font-size: 26px;
-  }
-
-  .why-choose-grid {
-    gap: 11px;
+    gap: 12px;
   }
 
   .why-card {
     min-height: 155px;
-    padding: 17px 12px;
-    border-radius: 10px;
+    padding: 21px 10px;
+    border-radius: 11px;
   }
 
   .why-card-icon {
-    font-size: 24px;
-    margin-bottom: 10px;
+    width: 49px;
+    height: 49px;
+    margin-bottom: 13px;
+    border-radius: 14px;
+  }
+
+  .why-card-icon svg {
+    width: 23px;
+    height: 23px;
   }
 
   .why-card h3 {
-    font-size: 14px;
-    margin-bottom: 7px;
+    font-size: 13px;
   }
 
   .why-card p {
+    font-size: 11px;
+  }
+
+  .why-card::after {
+    top: 9px;
+    right: 10px;
+    font-size: 9px;
+  }
+
+  .why-choose-cta {
+    margin-top: 25px;
+    padding: 23px 14px;
+  }
+
+  .why-choose-cta h3 {
+    font-size: 18px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .why-choose-grid {
+    gap: 9px;
+  }
+
+  .why-card {
+    min-height: 145px;
+    padding: 18px 7px;
+  }
+
+  .why-card-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .why-card h3 {
     font-size: 12px;
   }
 }
 
-/* REDUCED MOTION ACCESSIBILITY */
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .why-card,
-  .why-card-icon {
+  .why-card-icon,
+  .why-card-icon svg,
+  .why-card h3,
+  .why-choose-cta a,
+  .why-choose-cta button {
     transition: none;
   }
 
-  .why-card:hover {
+  .why-card:hover,
+  .why-choose-cta a:hover,
+  .why-choose-cta button:hover {
     transform: none;
   }
 }

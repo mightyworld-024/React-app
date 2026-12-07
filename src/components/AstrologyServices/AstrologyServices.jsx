@@ -2,6 +2,9 @@
 import { ArrowUpRight } from "lucide-react";
 import "./AstrologyServices.css";
 
+// WhatsApp Business Number
+const WHATSAPP_NUMBER = "918053017614";
+
 // ALL 9 ASTROLOGY SERVICES
 const services = [
   {
@@ -72,11 +75,19 @@ const services = [
 ];
 
 function AstrologyServices() {
+
+  const whatsappLink = (service) => {
+    const message = `Namaste, mujhe ${service.title} (${service.subtitle}) ke baare mein jaankari chahiye. Main is service ke liye consultation lena chahta hoon.`;
+
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  };
+
   return (
     <section className="astro-services-section" id="astrology-services">
 
       {/* SECTION HEADER */}
       <div className="astro-services-header">
+
         <div className="astro-services-heading">
 
           <span className="astro-services-eyebrow">
@@ -95,15 +106,21 @@ function AstrologyServices() {
           <span className="count-dot"></span>
           09 EXPERT SERVICES
         </div>
+
       </div>
 
       {/* SERVICES GRID */}
       <div className="astro-services-grid">
 
         {services.map((service) => (
-          <article
+
+          <a
+            href={whatsappLink(service)}
+            target="_blank"
+            rel="noopener noreferrer"
             className={`astro-service-card ${service.className}`}
             key={service.number}
+            aria-label={`Enquire about ${service.subtitle} on WhatsApp`}
           >
 
             {/* IMAGE */}
@@ -139,22 +156,19 @@ function AstrologyServices() {
               <div className="astro-service-bottom">
 
                 <span className="astro-service-category">
-                  {service.category}
+                  {service.category || "ASTROLOGY"}
                 </span>
 
-                <a
-                  href="#contact"
-                  className="astro-service-link"
-                  aria-label={`Explore ${service.subtitle}`}
-                >
+                <span className="astro-service-link">
                   <ArrowUpRight size={18} />
-                </a>
+                </span>
 
               </div>
 
             </div>
 
-          </article>
+          </a>
+
         ))}
 
       </div>
