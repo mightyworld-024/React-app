@@ -4,61 +4,66 @@ import {
   Phone,
   Mail,
   CalendarDays,
-  ArrowUpRight
-} from 'lucide-react';
+  ArrowUpRight,
+} from "lucide-react";
 
-import './Contact.css';
+import "./Contact.css";
 
-// WhatsApp Business Number
-const CONTACT = {
-  whatsapp: '918053017614'
-};
+const WHATSAPP_NUMBER = "918053017614";
+const PHONE_NUMBER = "8053017614";
+
+// Replace with your actual business email.
+const EMAIL_ADDRESS = "YOUR_EMAIL@example.com";
+
+// Update this if your booking section uses another ID.
+const BOOKING_LINK = "#booking";
 
 const contactOptions = [
   {
-    title: 'WhatsApp',
-    subtitle: 'सीधे बात करें',
+    id: 1,
+    title: "WhatsApp",
+    subtitle: "सीधे बात करें",
     icon: MessageCircle,
-    className: 'contact-whatsapp',
-    message:
-      'Namaste, mujhe aapki astrology services ke baare mein jaankari chahiye.'
+    className: "contact-whatsapp",
+    href: `https://wa.me/${WHATSAPP_NUMBER}`,
+    external: true,
   },
   {
-    title: 'Call',
-    subtitle: 'कॉल करें',
+    id: 2,
+    title: "Call",
+    subtitle: "कॉल करें",
     icon: Phone,
-    className: 'contact-call',
-    message:
-      'Namaste, main aapse astrology consultation ke liye baat karna chahta hoon.'
+    className: "contact-call",
+    href: `tel:${PHONE_NUMBER}`,
   },
   {
-    title: 'Email',
-    subtitle: 'ईमेल भेजें',
+    id: 3,
+    title: "Email",
+    subtitle: "ईमेल भेजें",
     icon: Mail,
-    className: 'contact-email',
-    message:
-      'Namaste, mujhe apni problem ke liye jyotishiya margdarshan chahiye.'
+    className: "contact-email",
+    href: `mailto:${EMAIL_ADDRESS}`,
   },
   {
-    title: 'Consultation Booking',
-    subtitle: 'अपॉइंटमेंट बुक करें',
+    id: 4,
+    title: "Consultation Booking",
+    subtitle: "अपॉइंटमेंट बुक करें",
     icon: CalendarDays,
-    className: 'contact-booking',
-    message:
-      'Namaste, main apni consultation appointment book karna chahta hoon. Kripya mujhe details batayein.'
-  }
+    className: "contact-booking",
+    href: BOOKING_LINK,
+  },
 ];
 
 function Contact() {
-  const whatsappLink = (message) =>
-    `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(message)}`;
+  const whatsappMessage = encodeURIComponent(
+    "Hello Astro Mitra! I would like to know more about your astrology consultation services."
+  );
 
   return (
     <section className="contact-section" id="contact">
-
       <div className="contact-container">
 
-        {/* HEADING */}
+        {/* SECTION HEADING */}
         <div className="contact-heading">
           <span>ASTRO MITRA</span>
 
@@ -71,73 +76,65 @@ function Contact() {
 
         {/* CONTACT CARDS */}
         <div className="contact-grid">
-
           {contactOptions.map((item) => {
             const Icon = item.icon;
 
+            const href =
+              item.id === 1
+                ? `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`
+                : item.href;
+
             return (
               <a
-                href={whatsappLink(item.message)}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={href}
+                key={item.id}
                 className={`contact-card ${item.className}`}
-                key={item.title}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
               >
-
                 <div className="contact-card-icon">
-                  <Icon size={27} strokeWidth={2} />
+                  <Icon strokeWidth={1.8} />
                 </div>
 
                 <h3>{item.title}</h3>
 
                 <p>{item.subtitle}</p>
 
-                <ArrowUpRight
-                  className="contact-arrow"
-                  size={16}
-                />
-
+                <span className="contact-card-arrow">
+                  <ArrowUpRight />
+                </span>
               </a>
             );
           })}
-
         </div>
 
-        {/* BOTTOM CTA */}
+        {/* BOTTOM ACTION BUTTONS */}
         <div className="contact-actions">
-
           <a
-            href={whatsappLink(
-              'Namaste, mujhe aapki astrology services ke baare mein jaankari chahiye.'
-            )}
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
             className="contact-action whatsapp-action"
           >
-            <MessageCircle size={18} />
-            WhatsApp पर बात करें
+            <MessageCircle />
+            <span>WhatsApp पर बात करें</span>
           </a>
 
           <a
-            href={whatsappLink(
-              'Namaste, main consultation book karna chahta hoon.'
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`tel:${PHONE_NUMBER}`}
             className="contact-action call-action"
           >
-            <Phone size={17} />
-            Call Now
+            <Phone />
+            <span>Call Now</span>
           </a>
-
         </div>
 
+        {/* FOOTNOTE */}
         <p className="contact-note">
           सही मार्गदर्शन के लिए आज ही हमसे जुड़ें।
         </p>
 
       </div>
-
     </section>
   );
 }

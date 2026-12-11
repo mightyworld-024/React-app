@@ -1,204 +1,237 @@
 
-import "./Footer.css";
-
 import {
   Phone,
   Mail,
   MapPin,
-  Camera,
-  Globe,
-  PlayCircle,
+  MessageCircle,
   ArrowUpRight,
-  Orbit,
-  MessageCircle
-} from 'lucide-react';
+  Globe,
+  Camera,
+  PlayCircle,
+} from "lucide-react";
 
-// CONTACT DETAILS
-const contactDetails = {
-  phone: '+91 80530 17614',
-  whatsapp: '918053017614',
-  email: 'info@astromitraindia.com',
-  location: 'Haryana, India'
-};
+import "./Footer.css";
 
-// SOCIAL MEDIA LINKS
-const socialLinks = {
-  website: '#',
-  instagram: '#',
-  youtube: '#'
-};
+const WHATSAPP_NUMBER = "918053017614";
+const PHONE_NUMBER = "8053017614";
+const EMAIL = "info@astromitraindia.com";
 
-// FOOTER LINKS
-const footerLinks = {
-  quick: [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Kundli', href: '#packages' },
-    { name: 'Testimonials', href: '#testimonials' },
-    { name: 'FAQ', href: '#faq' },
-    { name: 'Contact', href: '#contact' }
-  ],
+const quickLinks = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Kundli", href: "#kundli" },
+  { label: "Testimonials", href: "#testimonials" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "#contact" },
+];
 
-  services: [
-    { name: 'जन्म कुंडली विश्लेषण', href: '#services' },
-    { name: 'विवाह एवं कुंडली मिलान', href: '#services' },
-    { name: 'करियर एवं व्यवसाय', href: '#services' },
-    { name: 'धन एवं वित्त', href: '#services' },
-    { name: 'रत्न परामर्श', href: '#gemstones' },
-    { name: 'रुद्राक्ष परामर्श', href: '#gemstones' },
-    { name: 'व्यक्तिगत परामर्श', href: '#consultation' }
-  ]
-};
-
-// WHATSAPP LINK
-const whatsappLink = `https://wa.me/${contactDetails.whatsapp}?text=${encodeURIComponent(
-  'Hello Astro Mitra, I would like to know more about your services.'
-)}`;
+const services = [
+  "जन्म कुंडली विश्लेषण",
+  "विवाह एवं कुंडली मिलान",
+  "करियर एवं व्यवसाय",
+  "धन एवं वित्त",
+  "रत्न परामर्श",
+  "रुद्राक्ष परामर्श",
+  "व्यक्तिगत परामर्श",
+];
 
 function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  const whatsappMessage = encodeURIComponent(
+    "Hello Astro Mitra! I would like to know more about your astrology consultation services."
+  );
+
   return (
-    <footer className="footer-section">
+    <footer className="astro-footer">
 
-      <div className="footer-container">
+      {/* COSMIC BACKGROUND */}
+      <div className="footer-cosmic-overlay" />
 
-        {/* MAIN FOOTER */}
-        <div className="footer-main">
+      {/* MAIN FOOTER */}
+      <div className="footer-main">
 
-          {/* BRAND COLUMN */}
-          <div className="footer-brand">
+        {/* BRAND COLUMN */}
+        <div className="footer-brand">
 
-            <div className="footer-logo-icon">
-              <Orbit size={35} strokeWidth={1.4} />
-            </div>
+          <img
+            src="/logo.png"
+            alt="Astro Mitra Logo"
+            className="footer-logo"
+          />
 
-            <h2>ASTRO MITRA</h2>
+          <h2 className="footer-brand-name">
+            ASTRO MITRA
+          </h2>
 
-            <p className="footer-tagline">
-              सही मार्गदर्शन, बेहतर कल के लिए
-            </p>
-
-            <p className="footer-brand-description">
-              वैदिक ज्योतिष के माध्यम से जीवन के महत्वपूर्ण
-              निर्णयों में व्यक्तिगत मार्गदर्शन प्राप्त करें।
-            </p>
-
+          <div className="footer-brand-divider">
+            <span />
+            <i>✦</i>
+            <span />
           </div>
 
-          {/* QUICK LINKS */}
-          <div className="footer-column">
+          <h3 className="footer-tagline">
+            सही मार्गदर्शन, बेहतर कल के लिए
+          </h3>
 
-            <h3>Quick Links</h3>
+          <p className="footer-description">
+            वैदिक ज्योतिष के माध्यम से जीवन के
+            महत्वपूर्ण निर्णयों में व्यक्तिगत
+            मार्गदर्शन प्राप्त करें।
+          </p>
 
-            <ul>
-              {footerLinks.quick.map((link) => (
-                <li key={link.name}>
-                  <a href={link.href}>
-                    <ArrowUpRight size={12} />
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
+        </div>
 
-          </div>
+        {/* QUICK LINKS */}
+        <div className="footer-column footer-quick-links">
 
-          {/* SERVICES */}
-          <div className="footer-column">
+          <h3 className="footer-column-title">
+            Quick Links
+          </h3>
 
-            <h3>Services</h3>
+          <ul>
+            {quickLinks.map((link) => (
+              <li key={link.label}>
+                <a href={link.href}>
+                  <span className="footer-link-arrow">›</span>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
 
-            <ul>
-              {footerLinks.services.map((link) => (
-                <li key={link.name}>
-                  <a href={link.href}>
-                    <ArrowUpRight size={12} />
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
+        </div>
 
-          </div>
+        {/* SERVICES */}
+        <div className="footer-column footer-services">
 
-          {/* CONTACT COLUMN */}
-          <div className="footer-column footer-contact">
+          <h3 className="footer-column-title">
+            Services
+          </h3>
 
-            <h3>Contact</h3>
+          <ul>
+            {services.map((service) => (
+              <li key={service}>
+                <a href="#services">
+                  <span className="footer-link-arrow">›</span>
+                  {service}
+                </a>
+              </li>
+            ))}
+          </ul>
 
-            <a href={`tel:${contactDetails.phone.replace(/\s/g, '')}`}>
-              <Phone size={15} />
-              <span>{contactDetails.phone}</span>
+        </div>
+
+        {/* CONTACT */}
+        <div className="footer-column footer-contact">
+
+          <h3 className="footer-column-title">
+            Contact
+          </h3>
+
+          <div className="footer-contact-list">
+
+            <a href={`tel:${PHONE_NUMBER}`}>
+              <Phone />
+              <span>+91 80530 17614</span>
             </a>
 
-            <a href="mailto:info@astromitraindia.com">
-              <Mail size={15} />
-              <span>{contactDetails.email}</span>
+            <a href={`mailto:${EMAIL}`}>
+              <Mail />
+              <span>{EMAIL}</span>
             </a>
 
-            <div className="footer-address">
-              <MapPin size={15} />
-              <span>{contactDetails.location}</span>
+            <div>
+              <MapPin />
+              <span>Haryana, India</span>
             </div>
 
-            {/* WHATSAPP CONTACT BUTTON */}
+          </div>
+
+          {/* WHATSAPP CTA */}
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-whatsapp"
+          >
+            <MessageCircle className="footer-whatsapp-icon" />
+
+            <span className="footer-whatsapp-text">
+              <strong>Contact Astro Mitra</strong>
+              <small>Chat with us on WhatsApp</small>
+            </span>
+
+            <ArrowUpRight className="footer-whatsapp-arrow" />
+          </a>
+
+          {/* SOCIAL LINKS */}
+          <div className="footer-socials">
+
             <a
-              href={whatsappLink}
-              className="footer-whatsapp"
+              href="/"
+              aria-label="Website"
+            >
+              <Globe />
+            </a>
+
+            <a
+              href="https://www.instagram.com/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Contact Astro Mitra on WhatsApp"
+              aria-label="Instagram"
             >
-
-              <MessageCircle className="whatsapp-icon" />
-
-              <span className="whatsapp-text">
-                <strong>Contact Astro Mitra</strong>
-                <small>Chat with us on WhatsApp</small>
-              </span>
-
-              <ArrowUpRight className="whatsapp-arrow" size={17} />
-
+              <Camera />
             </a>
 
-            {/* SOCIAL MEDIA */}
-            <div className="footer-socials">
-
-              <a href={socialLinks.website} aria-label="Website">
-                <Globe size={17} />
-              </a>
-
-              <a href={socialLinks.instagram} aria-label="Instagram">
-                <Camera size={17} />
-              </a>
-
-              <a href={socialLinks.youtube} aria-label="YouTube">
-                <PlayCircle size={17} />
-              </a>
-
-            </div>
+            <a
+              href="https://www.youtube.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+            >
+              <PlayCircle />
+            </a>
 
           </div>
 
         </div>
 
-        {/* DIVIDER */}
-        <div className="footer-divider"></div>
+      </div>
+
+      {/* OVERSIZED BACKGROUND BRAND NAME */}
+      <div
+        className="footer-watermark"
+        aria-hidden="true"
+      >
+        ASTRO MITRA
+      </div>
+
+      {/* GOLDEN COSMIC WAVE */}
+      <div className="footer-golden-wave">
+        <span className="footer-wave-line footer-wave-one" />
+        <span className="footer-wave-line footer-wave-two" />
+        <span className="footer-wave-glow" />
+      </div>
+
+      {/* BOTTOM FOOTER */}
+      <div className="footer-bottom">
 
         {/* LEGAL LINKS */}
-        <div className="footer-legal">
+        <div className="footer-legal-links">
 
           <a href="/privacy-policy">
             Privacy Policy
           </a>
 
-          <span>|</span>
+          <span />
 
           <a href="/terms-and-conditions">
             Terms & Conditions
           </a>
 
-          <span>|</span>
+          <span />
 
           <a href="/disclaimer">
             Disclaimer
@@ -207,22 +240,22 @@ function Footer() {
         </div>
 
         {/* DISCLAIMER */}
-        <div className="footer-disclaimer">
-
-          <p>
-            ज्योतिषीय मार्गदर्शन पारंपरिक वैदिक ज्योतिषीय
-            मान्यताओं पर आधारित है। इसे निश्चित परिणाम या
-            पेशेवर चिकित्सा, कानूनी अथवा वित्तीय सलाह का
-            विकल्प न समझें।
-          </p>
-
-        </div>
+        <p className="footer-disclaimer">
+          ज्योतिषीय मार्गदर्शन पारंपरिक वैदिक ज्योतिषीय
+          मान्यताओं पर आधारित है। इसे निश्चित परिणाम का
+          पर्याय नहीं माना जाए, कृपया अपने विवेक का प्रयोग करें।
+        </p>
 
         {/* COPYRIGHT */}
         <div className="footer-copyright">
 
-          © {new Date().getFullYear()} Astro Mitra.
-          All Rights Reserved.
+          <span />
+
+          <p>
+            © {currentYear} Astro Mitra. All Rights Reserved.
+          </p>
+
+          <span />
 
         </div>
 

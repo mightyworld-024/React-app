@@ -1,122 +1,128 @@
 
-import './ConsultationPackages.css';
+import "./ConsultationPackages.css";
 
-// WhatsApp Business Number
-const WHATSAPP_NUMBER = '918053017614';
+const WHATSAPP_NUMBER = "918053017614";
 
 const packages = [
   {
-    name: 'Basic Kundli',
-    price: '₹XXX',
-    subtitle: 'प्रारंभिक विश्लेषण',
-    duration: '30 मिनट',
+    id: 1,
+    name: "Basic Kundli",
+    price: "251",
+    theme: "basic",
+    image: "/Golden Zodiac Celestial Frame-1.png",
     features: [
-      'जन्म कुंडली विश्लेषण',
-      'लग्न',
-      'राशि',
-      'नक्षत्र',
-      'ग्रह स्थिति'
-    ]
+      "जन्म कुंडली विश्लेषण",
+      "लग्न",
+      "राशि",
+      "नक्षत्र",
+      "ग्रह स्थिति",
+    ],
   },
   {
-    name: 'Detailed Kundli',
-    price: '₹XXX',
-    subtitle: 'विस्तृत विश्लेषण',
-    duration: '60 मिनट',
+    id: 2,
+    name: "Detailed Kundli",
+    price: "501",
+    theme: "detailed",
+    image: "/Golden Zodiac Wheel in Cosmic Space-2.png",
     features: [
-      'जन्म कुंडली विश्लेषण',
-      'लग्न',
-      'राशि',
-      'नक्षत्र',
-      'दशा एवं गोचर',
-      'योग विश्लेषण'
-    ]
+      "जन्म कुंडली विश्लेषण",
+      "लग्न",
+      "राशि",
+      "नक्षत्र",
+      "दशा एवं गोचर",
+      "योग विश्लेषण",
+    ],
   },
   {
-    name: 'Premium Consultation',
-    price: '₹XXX',
-    subtitle: 'व्यक्तिगत मार्गदर्शन',
-    duration: '90 मिनट',
+    id: 3,
+    name: "Premium Consultation",
+    price: "1100",
+    theme: "premium",
+    image: "/Ornate Golden Zodiac Nebula Wheel-3.png",
     features: [
-      'जन्म कुंडली विश्लेषण',
-      'लग्न',
-      'राशि',
-      'नक्षत्र',
-      'दशा एवं गोचर',
-      'उपाय एवं विस्तृत मार्गदर्शन'
-    ]
-  }
+      "जन्म कुंडली विश्लेषण",
+      "लग्न",
+      "राशि",
+      "नक्षत्र",
+      "दशा एवं गोचर",
+      "उपाय एवं विस्तृत मार्गदर्शन",
+    ],
+  },
 ];
 
 function ConsultationPackages() {
+  const handleBooking = (pkg) => {
+    const message = `Hello Astro Mitra! I want to book the ${pkg.name} package for ₹${pkg.price}. Please share the booking details.`;
 
-  const whatsappLink = (packageName) => {
-    const message = `Namaste, main ${packageName} package book karna chahta hoon. Kripya mujhe pricing aur booking details batayein.`;
+    const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      message
+    )}`;
 
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <section className="consultation-packages" id="packages">
+    <section className="consultation-section">
+      <div className="consultation-container">
 
-      <div className="packages-heading">
+        {/* Section Heading */}
+        <div className="consultation-heading">
+          <span className="consultation-eyebrow">
+            ASTRO MITRA
+          </span>
 
-        <span className="packages-label">ASTRO MITRA</span>
+          <h2>हमारे परामर्श पैकेज</h2>
 
-        <h2>हमारे परामर्श पैकेज</h2>
+          <p>
+            अपनी आवश्यकताओं के अनुसार सही विकल्प चुनें
+          </p>
+        </div>
 
-        <p>
-          अपनी आवश्यकताओं के अनुसार सही विकल्प चुनें
-        </p>
-
-      </div>
-
-      <div className="packages-grid">
-
-        {packages.map((item) => (
-
-          <div className="package-card" key={item.name}>
-
-            <h3>{item.name}</h3>
-
-            <div className="package-price">
-              {item.price}
-            </div>
-
-            <p className="package-subtitle">
-              ({item.subtitle})
-            </p>
-
-            <div className="package-duration">
-              <span>◷</span> {item.duration}
-            </div>
-
-            <ul className="package-features">
-
-              {item.features.map((feature, i) => (
-                <li key={i}>
-                  <span className="feature-check">✓</span>
-                  {feature}
-                </li>
-              ))}
-
-            </ul>
-
-            <a
-              href={whatsappLink(item.name)}
-              className="package-btn"
-              target="_blank"
-              rel="noopener noreferrer"
+        {/* Package Cards */}
+        <div className="consultation-grid">
+          {packages.map((pkg) => (
+            <article
+              className={`consultation-card ${pkg.theme}-card`}
+              key={pkg.id}
+              style={{
+                "--card-image": `url("${pkg.image}")`,
+              }}
             >
-              Book Now
-            </a>
+              <div className="card-content">
 
-          </div>
+                <h3 className="card-title">
+                  {pkg.name}
+                </h3>
 
-        ))}
+                {/* Package Price */}
+                <div className="card-price">
+                  ₹{pkg.price}
+                </div>
+
+                <ul className="card-features">
+                  {pkg.features.map((feature, index) => (
+                    <li key={index}>
+                      <span className="feature-check">✓</span>
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <button
+                  className="book-now-btn"
+                  onClick={() => handleBooking(pkg)}
+                  type="button"
+                >
+                  <span>Book Now</span>
+                  <span className="button-arrow">→</span>
+                </button>
+
+              </div>
+            </article>
+          ))}
+        </div>
 
       </div>
-
     </section>
   );
 }

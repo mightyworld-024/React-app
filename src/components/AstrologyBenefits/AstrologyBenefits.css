@@ -1,6 +1,7 @@
 
 /* =========================================
    ASTRO MITRA — PREMIUM ASTROLOGY SERVICES
+   Cosmic Navy | Royal Violet | Antique Gold
 ========================================= */
 
 .life-guidance-section {
@@ -27,7 +28,9 @@
     #030917;
 }
 
-/* STAR BACKGROUND */
+/* =========================================
+   STAR BACKGROUND
+========================================= */
 
 .life-guidance-section::before {
   content: "";
@@ -48,7 +51,6 @@
   opacity: 0.35;
 }
 
-
 /* =========================================
    CONTAINER
 ========================================= */
@@ -66,64 +68,146 @@
   box-sizing: border-box;
 }
 
-
 /* =========================================
-   SECTION HEADER
+   PREMIUM SECTION HEADER
 ========================================= */
 
 .life-section-header {
-  max-width: 850px;
-  margin: 0 auto 38px;
+  position: relative;
+
+  max-width: 900px;
+  margin: 0 auto 48px;
+
   text-align: center;
 }
 
+/* EYEBROW */
+
 .life-eyebrow {
-  display: inline-block;
-  margin-bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
 
-  color: #e0b96d;
+  margin-bottom: 17px;
+  padding: 9px 19px;
 
-  font-size: 11px;
-  font-weight: 700;
+  color: #f5d48d;
+
+  font-size: 10px;
+  font-weight: 800;
   letter-spacing: 4px;
+  text-transform: uppercase;
+
+  background: linear-gradient(
+    135deg,
+    rgba(218, 173, 92, 0.13),
+    rgba(157, 112, 225, 0.12)
+  );
+
+  border: 1px solid rgba(229, 190, 117, 0.3);
+  border-radius: 30px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 0 20px rgba(218, 173, 92, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
+
+.life-eyebrow::before,
+.life-eyebrow::after {
+  content: "✦";
+
+  color: #e9bd68;
+  font-size: 10px;
+
+  text-shadow: 0 0 10px rgba(245, 201, 107, 0.7);
+}
+
+/* MAIN HEADING */
 
 .life-section-header h2 {
+  position: relative;
+
   margin: 0;
 
-  color: #f7f2ed;
+  color: transparent;
+
+  background: linear-gradient(
+    105deg,
+    #fff8e9 0%,
+    #f2d28e 30%,
+    #e4bdff 65%,
+    #ffffff 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
 
   font-family: Georgia, serif;
-  font-size: clamp(29px, 3.5vw, 43px);
-  font-weight: 500;
+  font-size: clamp(32px, 4vw, 49px);
+  font-weight: 600;
   line-height: 1.35;
+  letter-spacing: -0.7px;
+
+  filter: drop-shadow(
+    0 4px 16px rgba(174, 126, 255, 0.2)
+  );
 }
+
+/* HIGHLIGHTED WORD */
 
 .life-section-header h2 span {
-  color: #c5a3f5;
+  display: inline-block;
+
+  color: transparent;
+
+  background: linear-gradient(
+    100deg,
+    #f9d98a,
+    #e9bd6c,
+    #d1a1ff,
+    #b78aff
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  filter: drop-shadow(
+    0 0 13px rgba(183, 138, 255, 0.2)
+  );
 }
+
+/* DESCRIPTION */
 
 .life-description {
-  max-width: 650px;
-  margin: 12px auto 0;
+  max-width: 690px;
 
-  color: #aab6cc;
+  margin: 17px auto 0;
+  padding: 0 12px;
+
+  color: #c5c9d8;
 
   font-size: 14px;
-  line-height: 1.8;
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: 0.15px;
 }
 
-
-/* GOLD DIVIDER */
+/* =========================================
+   GOLD DIVIDER
+========================================= */
 
 .life-gold-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 14px;
 
-  max-width: 350px;
-  margin: 20px auto 0;
+  max-width: 300px;
+  margin: 23px auto 0;
 }
 
 .life-gold-divider span {
@@ -133,26 +217,27 @@
   background: linear-gradient(
     90deg,
     transparent,
-    #c99b51
+    #e0b96d
   );
 }
 
 .life-gold-divider span:last-child {
   background: linear-gradient(
     90deg,
-    #c99b51,
+    #e0b96d,
     transparent
   );
 }
 
 .life-gold-divider i {
-  color: #e8bd65;
-  font-size: 18px;
+  color: #f5cf7a;
+  font-size: 21px;
   font-style: normal;
 
-  text-shadow: 0 0 15px rgba(255, 194, 89, 0.7);
+  text-shadow:
+    0 0 8px rgba(255, 194, 89, 0.7),
+    0 0 20px rgba(255, 194, 89, 0.3);
 }
-
 
 /* =========================================
    BENEFITS GRID
@@ -160,12 +245,9 @@
 
 .life-benefits-grid {
   display: grid;
-
   grid-template-columns: repeat(4, minmax(0, 1fr));
-
   gap: 15px;
 }
-
 
 /* =========================================
    PREMIUM SERVICE CARD
@@ -236,6 +318,7 @@
   position: absolute;
   top: 0;
   left: 18%;
+
   width: 64%;
   height: 1px;
 
@@ -258,7 +341,6 @@
     0 12px 30px rgba(0, 0, 0, 0.3),
     0 0 22px rgba(var(--card-color), 0.13);
 }
-
 
 /* =========================================
    CARD COLOR THEMES
@@ -292,7 +374,6 @@
   --card-color: 244, 101, 198;
 }
 
-
 /* =========================================
    CARD NUMBER
 ========================================= */
@@ -320,7 +401,6 @@
 
   background: #0b1428;
 }
-
 
 /* =========================================
    ILLUSTRATION AREA
@@ -392,8 +472,9 @@
 
   object-fit: contain;
 
-  filter:
-    drop-shadow(0 0 12px rgba(var(--card-color), 0.45));
+  filter: drop-shadow(
+    0 0 12px rgba(var(--card-color), 0.45)
+  );
 
   transition: transform 0.45s ease;
 }
@@ -410,8 +491,9 @@
 
   color: rgba(var(--card-color), 0.95);
 
-  filter:
-    drop-shadow(0 0 12px rgba(var(--card-color), 0.65));
+  filter: drop-shadow(
+    0 0 12px rgba(var(--card-color), 0.65)
+  );
 
   transition: transform 0.35s ease;
 }
@@ -419,7 +501,6 @@
 .life-benefit-card:hover .life-benefit-icon {
   transform: scale(1.12);
 }
-
 
 /* =========================================
    CARD CONTENT
@@ -452,7 +533,6 @@
   font-size: 10px;
   line-height: 1.65;
 }
-
 
 /* =========================================
    GOLD OUTLINE BUTTON
@@ -489,7 +569,6 @@
   box-shadow: 0 0 15px rgba(231, 189, 105, 0.25);
 }
 
-
 /* =========================================
    BOTTOM CONSULTATION CTA
 ========================================= */
@@ -516,6 +595,8 @@
     );
 }
 
+/* BOTTOM CONTENT */
+
 .life-bottom-content span {
   color: #d7ae6a;
 
@@ -541,8 +622,9 @@
   font-size: 12px;
 }
 
-
-/* CTA BUTTON */
+/* =========================================
+   CTA BUTTON
+========================================= */
 
 .life-guidance-btn {
   flex-shrink: 0;
@@ -558,8 +640,9 @@
 
   background: linear-gradient(
     140deg,
-    #d8a94f,
-    #3c2a00
+    #f8dc9b,
+    #d8a94f 55%,
+    #b77d2e
   );
 
   font-size: 12px;
@@ -567,7 +650,12 @@
 
   text-decoration: none;
 
+  border: 1px solid rgba(255, 225, 159, 0.6);
   border-radius: 30px;
+
+  box-shadow:
+    0 5px 15px rgba(200, 136, 7, 0.15),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5);
 
   transition: all 0.3s ease;
 }
@@ -578,7 +666,6 @@
   box-shadow:
     0 8px 24px rgba(200, 136, 7, 0.25);
 }
-
 
 /* =========================================
    LARGE LAPTOP
@@ -608,9 +695,7 @@
   .life-benefit-content p {
     font-size: 9px;
   }
-
 }
-
 
 /* =========================================
    TABLET
@@ -641,9 +726,7 @@
   .life-benefit-content p {
     font-size: 10px;
   }
-
 }
-
 
 /* =========================================
    MOBILE
@@ -660,21 +743,33 @@
   }
 
   .life-section-header {
-    margin-bottom: 28px;
+    margin-bottom: 32px;
+  }
+
+  .life-eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+    padding: 8px 15px;
+    margin-bottom: 14px;
   }
 
   .life-section-header h2 {
-    font-size: 27px;
+    font-size: clamp(27px, 7vw, 34px);
+    line-height: 1.4;
   }
 
   .life-description {
     font-size: 12px;
+    line-height: 1.85;
+    margin-top: 12px;
   }
 
   .life-gold-divider {
-    max-width: 250px;
+    max-width: 220px;
     margin-top: 17px;
   }
+
+  /* BENEFITS GRID */
 
   .life-benefits-grid {
     grid-template-columns: 1fr;
@@ -716,6 +811,8 @@
     padding: 6px 12px;
   }
 
+  /* BOTTOM CTA */
+
   .life-guidance-bottom {
     flex-direction: column;
     align-items: flex-start;
@@ -733,9 +830,7 @@
     width: 100%;
     box-sizing: border-box;
   }
-
 }
-
 
 /* =========================================
    SMALL MOBILE
@@ -763,9 +858,7 @@
   .life-benefit-content p {
     font-size: 10px;
   }
-
 }
-
 
 /* =========================================
    ACCESSIBILITY
@@ -778,12 +871,11 @@
   .life-benefit-icon,
   .life-benefit-link,
   .life-guidance-btn {
-    transition: none;
+    transition: none !important;
   }
 
   .life-benefit-card:hover,
   .life-guidance-btn:hover {
     transform: none;
   }
-
 }

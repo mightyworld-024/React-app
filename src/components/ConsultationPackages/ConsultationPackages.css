@@ -1,740 +1,795 @@
 
-/* =====================================================
-   ASTRO MITRA — GALAXY CONSULTATION PACKAGES
-   Silver | Gold | Purple
-===================================================== */
+/* =========================================
+   ASTRO MITRA — CONSULTATION PACKAGES
+   Premium Celestial Design
+========================================= */
 
-.consultation-packages {
-  --package-bg: #050916;
-  --package-text: #f8f3ed;
-
-  position: relative;
-  isolation: isolate;
-
+.consultation-section {
   width: 100%;
-  padding: 65px 5% 75px;
-
-  box-sizing: border-box;
+  padding: 90px 5.3%;
+  background: #070a19;
+  color: #fff;
   overflow: hidden;
-
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(105, 76, 180, 0.12),
-      transparent 55%
-    ),
-    #050916;
-
-  color: var(--package-text);
-}
-
-/* =====================================================
-   COSMIC BACKGROUND
-===================================================== */
-
-.consultation-packages::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-
-  z-index: -1;
-  pointer-events: none;
-
-  background:
-    radial-gradient(
-      circle at 10% 25%,
-      rgba(142, 161, 204, 0.09),
-      transparent 28%
-    ),
-    radial-gradient(
-      circle at 90% 75%,
-      rgba(152, 89, 255, 0.09),
-      transparent 30%
-    );
-
-  opacity: 0.9;
-}
-
-/* =====================================================
-   HEADING
-===================================================== */
-
-.packages-heading {
   position: relative;
-  z-index: 1;
+  font-family: inherit;
+}
 
+.consultation-container {
+  width: 100%;
   max-width: 1450px;
-  margin: 0 auto 35px;
+  margin: 0 auto;
 }
 
-.packages-label {
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.consultation-heading {
+  margin-bottom: 42px;
+}
+
+.consultation-eyebrow {
   display: block;
-
-  margin-bottom: 10px;
-
-  color: #e5b85f;
-
-  font-size: 10px;
+  color: #f5c65e;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
 }
 
-.packages-heading h2 {
-  margin: 0;
-
-  color: #fff8ef;
-
-  font-family: Georgia, serif;
-  font-size: clamp(28px, 3vw, 38px);
-  font-weight: 700;
+.consultation-heading h2 {
+  font-size: clamp(30px, 4vw, 46px);
   line-height: 1.3;
-
-  text-shadow:
-    0 3px 15px rgba(0, 0, 0, 0.5);
+  font-weight: 800;
+  color: #fff4dc;
+  margin: 0 0 12px;
 }
 
-.packages-heading p {
-  margin: 10px 0 0;
-
-  color: #aeb6ca;
-  font-size: 14px;
+.consultation-heading p {
+  color: #b9bfd2;
+  font-size: 17px;
+  margin: 0;
   line-height: 1.7;
 }
 
-/* =====================================================
-   PACKAGE GRID
-===================================================== */
+.consultation-heading h2::after {
+  content: "";
+  display: block;
+  width: 125px;
+  height: 3px;
+  margin-top: 14px;
 
-.packages-grid {
-  position: relative;
-  z-index: 1;
-
-  width: 100%;
-  max-width: 1450px;
-
-  margin: 0 auto;
-
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 22px;
-}
-
-/* =====================================================
-   BASE PACKAGE CARD
-===================================================== */
-
-.package-card {
-  --card-accent: #d5dce8;
-  --card-secondary: #879bb8;
-  --card-glow: rgba(155, 185, 220, 0.2);
-  --card-bg: #0b1424;
-
-  position: relative;
-  isolation: isolate;
-
-  min-width: 0;
-  padding: 30px 24px 23px;
-
-  display: flex;
-  flex-direction: column;
-
-  overflow: hidden;
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(18, 31, 52, 0.97),
-      rgba(5, 12, 27, 0.99)
-    );
-
-  border: 1px solid color-mix(
-    in srgb,
-    var(--card-accent) 55%,
+  background: linear-gradient(
+    90deg,
+    #ffb52e,
+    #fff1a9,
     transparent
   );
 
-  border-radius: 17px;
-
-  box-shadow:
-    0 15px 35px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
-
-  transition:
-    transform 0.45s ease,
-    box-shadow 0.45s ease,
-    border-color 0.45s ease;
+  box-shadow: 0 0 12px #ffb52e;
 }
 
-/* =====================================================
-   GALAXY AMBIENT LIGHT
-===================================================== */
+/* =========================================
+   CARD GRID
+========================================= */
 
-.package-card::before {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  z-index: -1;
-  pointer-events: none;
-
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      var(--card-glow),
-      transparent 58%
-    ),
-    radial-gradient(
-      circle at 90% 100%,
-      var(--card-glow),
-      transparent 42%
-    );
-
-  opacity: 0.9;
+.consultation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
 }
 
-/* STARRY TEXTURE */
+/* =========================================
+   COMMON CARD DESIGN
+========================================= */
 
-.package-card::after {
-  content: "";
+.consultation-card {
+  position: relative;
+  min-width: 0;
+  min-height: 535px;
 
-  position: absolute;
-  inset: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
 
-  z-index: -1;
-  pointer-events: none;
+  background-color: #080b20;
 
   background-image:
-    radial-gradient(
-      1px 1px at 12% 18%,
-      rgba(255, 255, 255, 0.8) 50%,
-      transparent 100%
+    linear-gradient(
+      180deg,
+      rgba(3, 5, 17, 0.28),
+      rgba(3, 5, 17, 0.42)
     ),
-    radial-gradient(
-      1.5px 1.5px at 78% 23%,
-      rgba(255, 255, 255, 0.65) 50%,
-      transparent 100%
-    ),
-    radial-gradient(
-      1px 1px at 42% 72%,
-      rgba(255, 255, 255, 0.6) 50%,
-      transparent 100%
-    ),
-    radial-gradient(
-      1px 1px at 88% 82%,
-      rgba(255, 255, 255, 0.7) 50%,
-      transparent 100%
-    );
+    var(--card-image);
 
-  opacity: 0.55;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border: 1px solid rgba(255, 205, 104, 0.75);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* GOLDEN GLOWING BORDER */
+
+.consultation-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+
+  background: linear-gradient(
+    135deg,
+    #fff0a4,
+    #ffb52e 25%,
+    #a75c1c 50%,
+    #ffc84b 75%,
+    #fff1ad
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+  z-index: 3;
 }
 
 /* HOVER */
 
-.package-card:hover {
-  transform: translateY(-9px);
+.consultation-card:hover {
+  transform: translateY(-7px);
+}
 
-  border-color: var(--card-accent);
+/* =========================================
+   INDIVIDUAL CARD THEMES
+========================================= */
+
+/* BASIC — COSMIC BLUE */
+
+.basic-card {
+  border-color: #c8a8ff;
 
   box-shadow:
-    0 20px 45px rgba(0, 0, 0, 0.42),
-    0 0 28px var(--card-glow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+    0 0 15px rgba(115, 90, 255, 0.12),
+    inset 0 0 30px rgba(67, 65, 170, 0.1);
 }
 
-/* =====================================================
-   01 — SILVER GALAXY
-===================================================== */
-
-.package-card:nth-child(1) {
-  --card-accent: #dce5f4;
-  --card-secondary: #91a9c8;
-  --card-glow: rgba(156, 192, 235, 0.23);
-  --card-bg: #101c31;
-
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(178, 204, 238, 0.18),
-      transparent 55%
-    ),
-    linear-gradient(
-      145deg,
-      #172438,
-      #080f1e 75%
-    );
-
-  border-color: rgba(190, 207, 231, 0.48);
+.basic-card:hover {
+  box-shadow:
+    0 0 25px rgba(119, 100, 255, 0.35);
 }
 
-.package-card:nth-child(1)::before {
-  background:
-    radial-gradient(
-      circle at 15% 15%,
-      rgba(196, 218, 245, 0.17),
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at 85% 85%,
-      rgba(104, 151, 209, 0.15),
-      transparent 42%
-    );
+/* DETAILED — GOLD */
+
+.detailed-card {
+  border-color: #d6a84d;
+  background-color: #24190d;
+
+  box-shadow:
+    0 0 15px rgba(255, 176, 42, 0.12),
+    inset 0 0 35px rgba(255, 173, 40, 0.12);
 }
 
-.package-card:nth-child(1) .package-price {
+.detailed-card::before {
   background: linear-gradient(
-    120deg,
-    #ffffff,
-    #cbd9ed,
-    #829dbf
+    135deg,
+    #fff0ae,
+    #f0a62b,
+    #754016,
+    #ffcc50,
+    #fff1b3
   );
 }
 
-/* =====================================================
-   02 — GOLD GALAXY
-===================================================== */
-
-.package-card:nth-child(2) {
-  --card-accent: #f4c66c;
-  --card-secondary: #d99d3e;
-  --card-glow: rgba(239, 181, 74, 0.24);
-  --card-bg: #211708;
-
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(244, 190, 87, 0.2),
-      transparent 58%
-    ),
-    linear-gradient(
-      145deg,
-      #261d10,
-      #0d0d16 75%
-    );
-
-  border-color: rgba(244, 198, 108, 0.65);
+.detailed-card:hover {
+  box-shadow:
+    0 0 28px rgba(255, 177, 48, 0.3);
 }
 
-.package-card:nth-child(2)::before {
-  background:
-    radial-gradient(
-      circle at 15% 20%,
-      rgba(255, 210, 120, 0.19),
-      transparent 36%
-    ),
-    radial-gradient(
-      circle at 90% 90%,
-      rgba(204, 136, 39, 0.19),
-      transparent 42%
-    );
+/* PREMIUM — PURPLE */
+
+.premium-card {
+  border-color: #b77af5;
+  background-color: #170d2e;
+
+  box-shadow:
+    0 0 15px rgba(170, 95, 255, 0.15),
+    inset 0 0 35px rgba(151, 73, 255, 0.12);
 }
 
-.package-card:nth-child(2) .package-price {
+.premium-card::before {
   background: linear-gradient(
-    120deg,
-    #fff0bd,
-    #f6c35e,
-    #d89a35
+    135deg,
+    #f0baff,
+    #9b4de8,
+    #5b278c,
+    #e9aaff,
+    #f7d4ff
   );
 }
 
-/* =====================================================
-   03 — PURPLE GALAXY
-===================================================== */
-
-.package-card:nth-child(3) {
-  --card-accent: #c69aff;
-  --card-secondary: #9164db;
-  --card-glow: rgba(167, 106, 255, 0.26);
-  --card-bg: #1b1030;
-
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(171, 108, 255, 0.22),
-      transparent 58%
-    ),
-    linear-gradient(
-      145deg,
-      #211434,
-      #0c0a1b 75%
-    );
-
-  border-color: rgba(190, 143, 255, 0.62);
+.premium-card:hover {
+  box-shadow:
+    0 0 28px rgba(179, 100, 255, 0.35);
 }
 
-.package-card:nth-child(3)::before {
-  background:
-    radial-gradient(
-      circle at 15% 15%,
-      rgba(197, 146, 255, 0.2),
-      transparent 36%
-    ),
-    radial-gradient(
-      circle at 90% 90%,
-      rgba(116, 68, 220, 0.22),
-      transparent 42%
-    );
-}
+/* =========================================
+   CARD CONTENT
+========================================= */
 
-.package-card:nth-child(3) .package-price {
-  background: linear-gradient(
-    120deg,
-    #f2d8ff,
-    #c69aff,
-    #9564e4
-  );
-}
-
-/* =====================================================
-   PACKAGE TITLE
-===================================================== */
-
-.package-card h3 {
+.card-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 
-  margin: 0 0 17px;
-
-  color: #fff8ef;
-
-  font-size: 19px;
-  font-weight: 750;
-  text-align: center;
-
-  text-shadow:
-    0 2px 10px rgba(0, 0, 0, 0.5);
-}
-
-/* =====================================================
-   3D PRICE
-===================================================== */
-
-.package-price {
-  position: relative;
-  z-index: 1;
-
-  width: fit-content;
-  margin: 0 auto 5px;
-
-  color: transparent;
-
-  background: linear-gradient(
-    120deg,
-    #ffffff,
-    var(--card-accent),
-    var(--card-secondary)
-  );
-
-  -webkit-background-clip: text;
-  background-clip: text;
-
-  font-size: clamp(30px, 3vw, 38px);
-  font-weight: 900;
-  line-height: 1.3;
-
-  filter: drop-shadow(
-    0 4px 9px var(--card-glow)
-  );
-}
-
-/* =====================================================
-   SUBTITLE
-===================================================== */
-
-.package-subtitle {
-  position: relative;
-  z-index: 1;
-
-  margin: 4px 0 15px;
-
-  color: #c5c9d8;
-
-  font-size: 13px;
-  text-align: center;
-}
-
-/* =====================================================
-   DURATION
-===================================================== */
-
-.package-duration {
-  position: relative;
-  z-index: 1;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-
-  margin-bottom: 23px;
-
-  color: var(--card-accent);
-
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.package-duration span {
-  font-size: 19px;
-
-  filter: drop-shadow(
-    0 0 7px var(--card-glow)
-  );
-}
-
-/* =====================================================
-   FEATURES
-===================================================== */
-
-.package-features {
-  position: relative;
-  z-index: 1;
-
-  list-style: none;
-
-  margin: 0 0 25px;
-  padding: 0;
+  height: 100%;
+  min-height: 535px;
 
   display: flex;
   flex-direction: column;
-  gap: 15px;
 
-  flex-grow: 1;
+  padding: 28px 26px 22px;
 }
 
-.package-features li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+/* =========================================
+   CARD TITLE
+========================================= */
 
-  color: #e6e5ee;
+.card-title {
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
 
-  font-size: 14px;
-  line-height: 1.6;
+  color: #fff;
+  margin: 0 0 12px;
 }
 
-/* CHECK ICON */
+/* =========================================
+   PACKAGE PRICE
+========================================= */
 
-.feature-check {
-  flex-shrink: 0;
+.card-price {
+  width: fit-content;
 
-  color: var(--card-accent);
+  margin: 0 auto 30px;
+  padding: 3px 12px;
 
-  font-size: 19px;
+  font-size: clamp(34px, 3vw, 45px);
   font-weight: 900;
   line-height: 1.3;
 
-  filter: drop-shadow(
-    0 0 7px var(--card-glow)
-  );
+  text-align: center;
+  color: #ffd34e;
+
+  text-shadow:
+    0 0 10px rgba(255, 190, 45, 0.35),
+    0 0 22px rgba(255, 170, 20, 0.2);
+
+  transition: transform 0.3s ease;
 }
 
-/* =====================================================
-   BOOK NOW BUTTON
-===================================================== */
+.consultation-card:hover .card-price {
+  transform: scale(1.04);
+}
 
-.package-btn {
+.basic-card .card-price {
+  color: #fff0a9;
+}
+
+.detailed-card .card-price {
+  color: #ffce58;
+
+  text-shadow:
+    0 0 12px rgba(255, 186, 55, 0.4);
+}
+
+.premium-card .card-price {
+  color: #d9a1ff;
+
+  text-shadow:
+    0 0 12px rgba(195, 125, 255, 0.45),
+    0 0 22px rgba(195, 125, 255, 0.2);
+}
+
+/* =========================================
+   CELESTIAL FEATURE LIST
+========================================= */
+
+.card-features {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+}
+
+/* FEATURE ROW */
+
+.card-features li {
   position: relative;
-  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-height: 43px;
+  padding: 5px 10px;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(224, 184, 108, 0.13);
+  border-radius: 9px;
+
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.012)
+  );
+
+  color: #f5f0e9;
+
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 600;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* FEATURE HOVER */
+
+.card-features li:hover {
+  transform: translateX(4px);
+
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(255, 207, 112, 0.4);
+
+  box-shadow:
+    0 0 13px rgba(255, 190, 75, 0.06);
+}
+
+/* =========================================
+   ASTROLOGY SYMBOL — REPLACES TICK
+========================================= */
+
+.feature-check {
+  position: relative;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  width: 100%;
+  width: 29px;
+  height: 29px;
 
-  min-height: 47px;
-  margin-top: auto;
+  flex: 0 0 29px;
 
-  color: #17101d;
+  border-radius: 50%;
 
-  background: linear-gradient(
-    120deg,
-    #ffffff,
-    var(--card-accent),
-    var(--card-secondary)
+  /* Hide original JSX tick */
+  font-size: 0;
+  line-height: 0;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 213, 128, 0.2),
+    rgba(255, 184, 72, 0.035)
   );
 
-  border: 1px solid color-mix(
-    in srgb,
-    var(--card-accent) 80%,
-    white
-  );
+  border: 1px solid rgba(255, 207, 112, 0.55);
 
-  border-radius: 50px;
-
-  font-size: 13px;
-  font-weight: 800;
-
-  text-decoration: none;
+  color: #ffdc91;
 
   box-shadow:
-    0 5px 0 color-mix(
-      in srgb,
-      var(--card-secondary) 80%,
-      black
-    ),
-    0 9px 20px var(--card-glow),
-    inset 0 1px 2px rgba(255, 255, 255, 0.7);
+    0 0 10px rgba(255, 190, 75, 0.15),
+    inset 0 0 8px rgba(255, 190, 75, 0.08);
 
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    filter 0.3s ease;
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
-.package-btn:hover {
-  transform: translateY(-4px);
+/* CSS GENERATED CELESTIAL STAR */
 
-  filter: brightness(1.1);
+.feature-check::before {
+  content: "✧";
+
+  position: absolute;
+
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+
+  line-height: 1;
+
+  color: #ffdc91;
+
+  text-shadow:
+    0 0 5px rgba(255, 220, 145, 0.85),
+    0 0 12px rgba(255, 190, 75, 0.55);
+}
+
+/* FEATURE HOVER SYMBOL */
+
+.card-features li:hover .feature-check {
+  transform: rotate(15deg) scale(1.1);
 
   box-shadow:
-    0 7px 0 color-mix(
-      in srgb,
-      var(--card-secondary) 80%,
-      black
-    ),
-    0 14px 28px var(--card-glow),
-    0 0 22px var(--card-glow);
+    0 0 15px rgba(255, 195, 78, 0.38),
+    inset 0 0 10px rgba(255, 190, 75, 0.15);
 }
 
-.package-btn:active {
-  transform: translateY(2px);
+/* =========================================
+   BASIC — PURPLE CELESTIAL SYMBOL
+========================================= */
+
+.basic-card .feature-check {
+  background: radial-gradient(
+    circle,
+    rgba(163, 121, 255, 0.22),
+    rgba(163, 121, 255, 0.035)
+  );
+
+  border-color: rgba(190, 155, 255, 0.65);
+}
+
+.basic-card .feature-check::before {
+  color: #e4d2ff;
+
+  text-shadow:
+    0 0 7px rgba(185, 139, 255, 0.8),
+    0 0 14px rgba(185, 139, 255, 0.45);
+}
+
+/* =========================================
+   DETAILED — GOLDEN CELESTIAL SYMBOL
+========================================= */
+
+.detailed-card .feature-check {
+  background: radial-gradient(
+    circle,
+    rgba(255, 202, 92, 0.24),
+    rgba(255, 184, 72, 0.035)
+  );
+
+  border-color: rgba(255, 202, 92, 0.7);
+}
+
+.detailed-card .feature-check::before {
+  color: #ffdf8d;
+}
+
+/* =========================================
+   PREMIUM — PURPLE STAR SYMBOL
+========================================= */
+
+.premium-card .feature-check {
+  background: radial-gradient(
+    circle,
+    rgba(175, 102, 255, 0.22),
+    rgba(175, 102, 255, 0.035)
+  );
+
+  border-color: rgba(202, 145, 255, 0.7);
+}
+
+.premium-card .feature-check::before {
+  color: #e5baff;
+
+  text-shadow:
+    0 0 7px rgba(195, 125, 255, 0.85),
+    0 0 15px rgba(195, 125, 255, 0.45);
+}
+
+/* FEATURE TEXT */
+
+.card-features li > span:last-child {
+  flex: 1;
+  min-width: 0;
+
+  color: #f4eee7;
+  letter-spacing: 0.1px;
+
+  text-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================
+   BOOK NOW BUTTON
+========================================= */
+
+.book-now-btn {
+  width: 100%;
+  min-height: 63px;
+
+  margin-top: auto;
+  padding: 10px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50px;
+
+  background: linear-gradient(
+    110deg,
+    #fff4df,
+    #f9dfb7,
+    #d9e9ff
+  );
+
+  color: #10101c;
+
+  font-size: 21px;
+  font-weight: 800;
+
+  cursor: pointer;
 
   box-shadow:
-    0 2px 0 var(--card-secondary),
-    0 4px 12px var(--card-glow);
+    0 5px 0 rgba(153, 107, 51, 0.7),
+    0 8px 18px rgba(0, 0, 0, 0.35);
+
+  transition: all 0.3s ease;
 }
 
-/* =====================================================
-   TABLET
-===================================================== */
+.book-now-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 7px 0 rgba(153, 107, 51, 0.5),
+    0 12px 25px rgba(255, 220, 150, 0.25);
+}
+
+.book-now-btn:active {
+  transform: translateY(1px);
+}
+
+/* BUTTON ARROW */
+
+.button-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 35px;
+  height: 35px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #111323;
+  color: #ffcf54;
+
+  font-size: 25px;
+  line-height: 1;
+}
+
+/* BASIC BUTTON */
+
+.basic-card .book-now-btn {
+  background: linear-gradient(
+    110deg,
+    #fff4df,
+    #f9dfb7,
+    #d9e9ff
+  );
+}
+
+/* DETAILED GOLD BUTTON */
+
+.detailed-card .book-now-btn {
+  background: linear-gradient(
+    110deg,
+    #fff0b8,
+    #ffcf48,
+    #f3a91c
+  );
+
+  border-color: #ffda75;
+
+  box-shadow:
+    0 5px 0 #a86c16,
+    0 8px 20px rgba(255, 181, 35, 0.2);
+}
+
+/* PREMIUM PURPLE BUTTON */
+
+.premium-card .book-now-btn {
+  background: linear-gradient(
+    110deg,
+    #f1d2ff,
+    #d49bff,
+    #a85ce9
+  );
+
+  border-color: #e2b8ff;
+
+  box-shadow:
+    0 5px 0 #7136a2,
+    0 8px 20px rgba(177, 103, 255, 0.25);
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
 
 @media (max-width: 1000px) {
-
-  .consultation-packages {
-    padding: 50px 4% 55px;
+  .consultation-section {
+    padding: 75px 4%;
   }
 
-  .packages-grid {
-    gap: 17px;
+  .consultation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 
-  .package-card {
-    padding: 25px 17px 20px;
+  .consultation-card,
+  .card-content {
+    min-height: 540px;
   }
 
-  .package-card h3 {
-    font-size: 17px;
+  .card-title {
+    font-size: 21px;
   }
 
-  .package-features li {
-    font-size: 13px;
+  .card-content {
+    padding: 27px 22px 22px;
+  }
+
+  .card-price {
+    font-size: 40px;
+    margin-bottom: 28px;
   }
 }
 
-/* =====================================================
-   MOBILE
-===================================================== */
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
-@media (max-width: 700px) {
-
-  .consultation-packages {
-    padding: 40px 17px 45px;
+@media (max-width: 650px) {
+  .consultation-section {
+    padding: 60px 18px;
   }
 
-  .packages-heading {
-    margin-bottom: 25px;
+  .consultation-heading {
+    margin-bottom: 30px;
   }
 
-  .packages-heading h2 {
-    font-size: 27px;
+  .consultation-heading h2 {
+    font-size: 30px;
   }
 
-  .packages-heading p {
-    font-size: 12px;
+  .consultation-heading p {
+    font-size: 14px;
   }
 
-  .packages-grid {
+  .consultation-eyebrow {
+    font-size: 11px;
+  }
+
+  .consultation-grid {
     grid-template-columns: 1fr;
-    gap: 19px;
+    gap: 25px;
 
-    max-width: 480px;
+    max-width: 410px;
+    margin: 0 auto;
   }
 
-  .package-card {
-    padding: 25px 21px 21px;
-    border-radius: 15px;
+  .consultation-card,
+  .card-content {
+    min-height: 535px;
   }
 
-  .package-card h3 {
+  .card-content {
+    padding: 30px 25px 24px;
+  }
+
+  .card-title {
+    font-size: 23px;
+  }
+
+  .card-price {
+    font-size: 42px;
+    margin-bottom: 30px;
+  }
+
+  .card-features {
+    gap: 11px;
+  }
+
+  .card-features li {
+    min-height: 41px;
+    padding: 5px 9px;
+    font-size: 15px;
+    gap: 11px;
+  }
+
+  .feature-check {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+  }
+
+  .feature-check::before {
     font-size: 19px;
   }
 
-  .package-price {
-    font-size: 36px;
-  }
-
-  .package-subtitle {
-    font-size: 12px;
-  }
-
-  .package-duration {
-    margin-bottom: 20px;
-    font-size: 13px;
-  }
-
-  .package-features {
-    gap: 12px;
-    margin-bottom: 23px;
-  }
-
-  .package-features li {
-    font-size: 13px;
-  }
-
-  .package-btn {
-    min-height: 46px;
+  .book-now-btn {
+    min-height: 59px;
+    font-size: 20px;
   }
 }
 
-/* =====================================================
+/* =========================================
    SMALL MOBILE
-===================================================== */
+========================================= */
 
 @media (max-width: 380px) {
-
-  .consultation-packages {
-    padding: 35px 13px 40px;
+  .consultation-section {
+    padding: 45px 13px;
   }
 
-  .packages-heading h2 {
-    font-size: 24px;
+  .card-content {
+    padding: 25px 19px 22px;
   }
 
-  .package-card {
-    padding: 22px 16px 19px;
+  .card-title {
+    font-size: 20px;
   }
 
-  .package-price {
-    font-size: 32px;
+  .card-price {
+    font-size: 37px;
+    margin-bottom: 25px;
   }
 
-  .package-features li {
-    font-size: 12px;
+  .card-features li {
+    font-size: 14px;
+    gap: 9px;
+  }
+
+  .card-features {
+    gap: 10px;
+  }
+
+  .feature-check {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+  }
+
+  .feature-check::before {
+    font-size: 18px;
   }
 }
 
-/* =====================================================
+/* =========================================
    ACCESSIBILITY
-===================================================== */
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
-  .package-card,
-  .package-btn {
-    transition: none;
+  .consultation-card,
+  .card-price,
+  .book-now-btn,
+  .card-features li,
+  .feature-check {
+    transition: none !important;
   }
 }

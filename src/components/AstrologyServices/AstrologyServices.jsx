@@ -49,13 +49,13 @@ const services = [
     image: "/images/astrology-services/06-dasha-transit-analysis.png",
     className: "purple",
   },
-  {
-    number: "07",
-    title: "प्रश्न कुंडली",
-    subtitle: "Prashna Kundli",
-    image: "/images/astrology-services/07-prashna-kundli.png",
-    className: "navy",
-  },
+  // {
+  //   number: "07",
+  //   title: "प्रश्न कुंडली",
+  //   subtitle: "Prashna Kundli",
+  //   image: "/images/astrology-services/07-prashna-kundli.png",
+  //   className: "navy",
+  // },
   {
     number: "08",
     title: "रत्न परामर्श",

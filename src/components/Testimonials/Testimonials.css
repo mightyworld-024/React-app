@@ -1,158 +1,427 @@
 
+/* =========================================
+   ASTRO MITRA - TESTIMONIALS
+   Premium Cosmic Gold Design
+========================================= */
+
 .testimonials-section {
+  --gold: #e7bd69;
+  --gold-light: #ffe7ad;
+  --text: #f8f2e8;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
   width: 100%;
   box-sizing: border-box;
-  padding: 65px 4%;
-  background: #050b15;
+
+  padding: 75px 4% 85px;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(4, 7, 20, 0.91),
+      rgba(6, 9, 25, 0.88)
+    ),
+    url("/Celestial Purple-Blue Nebula Panorama.png")
+    center / cover no-repeat;
+
   color: #fff;
 }
 
+/* =========================================
+   CONTAINER
+========================================= */
+
 .testimonials-container {
-  width: 100%;
-  max-width: 1550px;
-  margin: auto;
+  width: 90%;
+  max-width: 1380px;
+  margin: 0 auto;
 }
 
+/* =========================================
+   HEADING
+========================================= */
+
 .testimonials-heading {
-  margin-bottom: 30px;
+  margin-bottom: 38px;
 }
 
 .testimonials-heading > span {
-  color: #e7b84e;
+  display: block;
+
+  color: var(--gold);
+
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
+  font-weight: 800;
+  letter-spacing: 3.5px;
+
+  margin-bottom: 12px;
 }
 
 .testimonials-heading h2 {
-  color: #f5cc70;
-  font-size: 30px;
-  margin: 9px 0;
+  color: #fff4dc;
+
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 800;
+
+  line-height: 1.3;
+
+  margin: 0 0 12px;
+}
+
+.testimonials-heading h2::after {
+  content: "";
+
+  display: block;
+
+  width: 100px;
+  height: 3px;
+
+  margin-top: 14px;
+
+  background: linear-gradient(
+    90deg,
+    #ffb52e,
+    #fff1a9,
+    transparent
+  );
+
+  box-shadow: 0 0 12px rgba(255, 181, 46, 0.5);
 }
 
 .testimonials-heading p {
-  color: #b7c0ce;
-  font-size: 14px;
+  color: #b9bfd2;
+
+  font-size: 15px;
+  line-height: 1.8;
+
+  margin: 0;
 }
+
+/* =========================================
+   TESTIMONIAL GRID
+========================================= */
 
 .testimonials-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 17px;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 20px;
+  align-items: stretch;
 }
 
+/* =========================================
+   TESTIMONIAL CARD
+========================================= */
+
 .testimonial-card {
-  padding: 30px 22px;
-  min-height: 250px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-width: 0;
+  min-height: 270px;
+
+  padding: 25px 21px;
 
   display: flex;
   flex-direction: column;
 
-  background: linear-gradient(
-    145deg,
-    #101b2a,
-    #080e19
-  );
+  box-sizing: border-box;
 
-  border: 1px solid #72552d;
-  border-radius: 10px;
+  background: rgba(5, 8, 24, 0.25);
 
-  transition: 0.3s ease;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+
+  border: 1px solid rgba(231, 189, 105, 0.55);
+  border-radius: 15px;
+
+  box-shadow:
+    0 0 12px rgba(255, 190, 90, 0.08),
+    inset 0 0 20px rgba(255, 210, 140, 0.025);
+
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
 }
 
-.testimonial-card:hover {
-  transform: translateY(-5px);
-  border-color: #e9b94e;
-  box-shadow: 0 8px 25px rgba(218, 166, 48, 0.1);
+/* INNER COSMIC GLOW */
+
+.testimonial-card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(126, 74, 197, 0.15),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(255, 186, 75, 0.09),
+      transparent 50%
+    );
 }
+
+/* =========================================
+   STARS
+========================================= */
 
 .testimonial-stars {
   color: #f3bd4c;
+
   font-size: 17px;
   letter-spacing: 2px;
-  margin-bottom: 15px;
+
+  margin-bottom: 17px;
+
+  text-shadow: 0 0 10px rgba(243, 189, 76, 0.3);
 }
+
+/* =========================================
+   REVIEW TEXT
+========================================= */
 
 .testimonial-quote {
-  color: #e0e4eb;
-  font-size: 13px;
-  line-height: 1.8;
+  color: #e8e4ec;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  line-height: 1.85;
+
   flex: 1;
+
+  margin-bottom: 23px;
 }
+
+/* =========================================
+   CUSTOMER DETAILS
+========================================= */
 
 .testimonial-author {
+  position: relative;
+
   display: flex;
   align-items: center;
-  gap: 11px;
 
-  margin-top: 20px;
-  padding-top: 14px;
+  gap: 12px;
 
-  border-top: 1px solid rgba(200, 160, 75, 0.2);
+  margin-top: auto;
+  padding-top: 17px;
+
+  border-top: 1px solid rgba(200, 160, 75, 0.25);
 }
 
+/* =========================================
+   CUSTOMER IMAGE
+========================================= */
+
 .author-avatar {
-  width: 36px;
-  height: 36px;
+  position: relative;
+
+  width: 49px;
+  height: 49px;
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
   border-radius: 50%;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: 2px solid #d8b36d;
 
-  background: linear-gradient(
-    135deg,
-    #dca83e,
-    #ffdc7b
-  );
+  background: #151426;
 
-  color: #17100a;
-  font-size: 12px;
-  font-weight: 700;
+  box-shadow:
+    0 0 8px rgba(231, 189, 105, 0.3),
+    0 0 16px rgba(231, 189, 105, 0.12);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.author-avatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 35%;
+
+  border-radius: 50%;
+}
+
+/* =========================================
+   AUTHOR TEXT
+========================================= */
+
+.author-details {
+  min-width: 0;
 }
 
 .testimonial-author h3 {
   color: #f2d18b;
-  font-size: 12px;
-  margin: 0 0 4px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  margin: 0 0 5px;
 }
 
 .testimonial-author p {
-  color: #9da9b9;
+  color: #aeb6c7;
+
   font-size: 10px;
+
   margin: 0;
 }
 
-/* Tablet */
+/* VERIFIED DECORATIVE STAR */
 
-@media (max-width: 1000px) {
+.testimonial-verified {
+  margin-left: auto;
+
+  color: #e8c47c;
+
+  font-size: 17px;
+
+  text-shadow: 0 0 10px rgba(231, 189, 105, 0.45);
+}
+
+/* =========================================
+   CARD HOVER
+========================================= */
+
+.testimonial-card:hover {
+  transform: translateY(-7px);
+
+  background: rgba(10, 12, 34, 0.38);
+
+  border-color: #ffe0a0;
+
+  box-shadow:
+    0 0 12px rgba(255, 202, 112, 0.3),
+    0 0 28px rgba(255, 187, 80, 0.16),
+    0 12px 30px rgba(0, 0, 0, 0.3),
+    inset 0 0 20px rgba(255, 210, 140, 0.06);
+}
+
+.testimonial-card:hover .author-avatar {
+  transform: scale(1.08);
+
+  box-shadow:
+    0 0 12px rgba(255, 207, 119, 0.55),
+    0 0 22px rgba(255, 190, 90, 0.25);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
   .testimonials-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+
+  .testimonial-card {
+    min-height: 245px;
   }
 }
 
-/* Mobile */
+/* =========================================
+   MOBILE
+========================================= */
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .testimonials-section {
-    padding: 45px 16px;
+    padding: 55px 18px;
+    background-attachment: scroll;
+  }
+
+  .testimonials-container {
+    width: 100%;
+  }
+
+  .testimonials-heading {
+    margin-bottom: 28px;
+  }
+
+  .testimonials-heading h2 {
+    font-size: 27px;
+  }
+
+  .testimonials-heading p {
+    font-size: 13px;
   }
 
   .testimonials-grid {
     grid-template-columns: 1fr;
-    gap: 13px;
+    gap: 15px;
+
+    max-width: 430px;
+    margin: 0 auto;
   }
 
   .testimonial-card {
-    min-height: 155px;
-    padding: 20px;
+    min-height: 205px;
+    padding: 22px 19px;
+  }
+
+  .testimonial-quote {
+    font-size: 13px;
+  }
+
+  .author-avatar {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .testimonials-section {
+    padding: 45px 13px;
   }
 
   .testimonials-heading h2 {
     font-size: 24px;
   }
 
-  .testimonials-heading p {
-    font-size: 12px;
+  .testimonial-card {
+    padding: 19px 16px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-card,
+  .author-avatar {
+    transition: none;
+  }
+
+  .testimonial-card:hover {
+    transform: none;
   }
 }
