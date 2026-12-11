@@ -1,0 +1,194 @@
+﻿Diagnose log at 2026-12-11T08:00:18Z
+
+AppPath: C:\Program Files\Git\mingw64\bin\git-credential-manager.exe
+InstallDir: C:\Program Files\Git\mingw64\bin\
+Version: 2.8.0+d5e8a3442d48cc5efe7014e093e44242c0bd395f
+
+------------
+Diagnostic: Environment
+Skipped: False
+Success: True
+Exception: None
+Log:
+OSType: Windows
+OSVersion: 10.0 (build 26100)
+Reading environment variables... OK
+ Variables:
+SystemDrive=C:
+ProgramFiles(x86)=C:\Program Files (x86)
+MSYSTEM=MINGW64
+ProgramW6432=C:\Program Files
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 158 Stepping 9, GenuineIntel
+TMP=C:\Users\mak\AppData\Local\Temp
+PROCESSOR_ARCHITECTURE=AMD64
+DriverData=C:\Windows\System32\Drivers\DriverData
+Path=C:/Program Files/Git/mingw64/libexec/git-core;C:\Program Files\Git\mingw64\bin;C:\Program Files\Git\usr\bin;C:\Users\mak\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Users\mak\AppData\Local\Programs\Python\Python314\Scripts\;C:\Users\mak\AppData\Local\Programs\Python\Python314\;C:\Users\mak\AppData\Local\Programs\Python\Launcher\;C:\Users\mak\AppData\Local\Microsoft\WindowsApps;C:\Users\mak\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\mak\AppData\Roaming\npm;c:\Users\mak\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand;C:\Users\mak\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim
+CLAUDE_CODE_SSE_PORT=25823
+VSCODE_GIT_ASKPASS_MAIN=c:\Users\mak\AppData\Roaming\Code\User\globalStorage\vscode.git\askpass\70789581cae28aa7\askpass-main.js
+VSCODE_GIT_IPC_HANDLE=\\.\pipe\vscode-git-9cb3d6d2a3-sock
+EFC_3200_1592913036=1
+PROCESSOR_REVISION=9e09
+EFC_3200_3789132940=1
+TEMP=C:\Users\mak\AppData\Local\Temp
+USERPROFILE=C:\Users\mak
+LOGONSERVER=\\DESKTOP-LLL3K45
+TERM=xterm-256color
+USERNAME=Sidharth Mitra
+SystemRoot=C:\Windows
+CHROME_CRASHPAD_PIPE_NAME=\\.\pipe\crashpad_10548_AVXCZYOXGAAYBOMW
+GIT_EXEC_PATH=C:/Program Files/Git/mingw64/libexec/git-core
+PLINK_PROTOCOL=ssh
+OneDrive=C:\Users\mak\OneDrive
+CommonProgramFiles=C:\Program Files\Common Files
+VSCODE_INJECTION=1
+VSCODE_PYTHON_AUTOACTIVATE_GUARD=1
+EFC_3200_4126798990=1
+ProgramData=C:\ProgramData
+LANG=en_US.UTF-8
+GIT_ASKPASS=c:\Users\mak\AppData\Roaming\Code\User\globalStorage\vscode.git\askpass\70789581cae28aa7\askpass.sh
+HOMEPATH=\Users\mak
+COMPUTERNAME=DESKTOP-LLL3K45
+ALLUSERSPROFILE=C:\ProgramData
+CommonProgramW6432=C:\Program Files\Common Files
+COPILOT_DEBUG_NONCE=77b4a326cd05055e9e6a1c541a2400a4
+EFC_3200_1262719628=1
+SESSIONNAME=Console
+CommonProgramFiles(x86)=C:\Program Files (x86)\Common Files
+HOMEDRIVE=C:
+windir=C:\Windows
+GIT_TRACE2_PARENT_SID=78f7faad-925e-43dc-a7d5-5998551ac9d2
+VSCODE_GIT_ASKPASS_NODE=C:\Users\mak\AppData\Local\Programs\Microsoft VS Code\Code.exe
+NUMBER_OF_PROCESSORS=4
+OS=Windows_NT
+ProgramFiles=C:\Program Files
+ComSpec=C:\Windows\system32\cmd.exe
+PATHEXT=.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL
+HOME=C:\Users\mak
+EFC_3200_2283032206=1
+PSModulePath=C:\Users\mak\Documents\WindowsPowerShell\Modules;C:\Program Files\WindowsPowerShell\Modules;C:\Windows\system32\WindowsPowerShell\v1.0\Modules
+TMPDIR=C:\Users\mak\AppData\Local\Temp
+APPDATA=C:\Users\mak\AppData\Roaming
+USERDOMAIN=DESKTOP-LLL3K45
+PROCESSOR_LEVEL=6
+asl.log=Destination=file
+LOCALAPPDATA=C:\Users\mak\AppData\Local
+TERM_PROGRAM_VERSION=1.149.0
+USERDOMAIN_ROAMINGPROFILE=DESKTOP-LLL3K45
+COLORTERM=truecolor
+PUBLIC=C:\Users\Public
+TERM_PROGRAM=vscode
+VSCODE_GIT_ASKPASS_EXTRA_ARGS=
+
+
+------------
+Diagnostic: File system
+Skipped: False
+Success: True
+Exception: None
+Log:
+Temporary directory is 'C:\Users\mak\AppData\Local\Temp\'...
+Checking basic file I/O...
+Writing to temporary file 'C:\Users\mak\AppData\Local\Temp\723f420d8f1b2e12a60d49c3'... OK
+Reading from temporary file 'C:\Users\mak\AppData\Local\Temp\723f420d8f1b2e12a60d49c3'... OK
+Deleting temporary file 'C:\Users\mak\AppData\Local\Temp\723f420d8f1b2e12a60d49c3'... OK
+Testing IFileSystem instance...
+UserHomePath: C:\Users\mak
+UserDataDirectoryPath: C:\Users\mak\.gcm
+GetCurrentDirectory(): C:\Users\mak\Desktop\Sidharth Mitra\react-app
+
+------------
+Diagnostic: Networking
+Skipped: False
+Success: True
+Exception: None
+Log:
+Checking networking and HTTP stack...
+Creating HTTP client... OK
+IsNetworkAvailable: True
+Sending HEAD request to http://example.com... OK
+Sending HEAD request to https://example.com... OK
+Acquiring free TCP port... OK
+Testing local HTTP loopback connections...
+Creating new HTTP listener for http://localhost:64437/... OK
+Waiting for loopback connection... OK
+Writing response... OK
+Waiting for response data... OK
+Loopback connection data OK
+
+------------
+Diagnostic: Git
+Skipped: False
+Success: True
+Exception: None
+Log:
+Getting Git version... OK
+Git version is '2.55.0.windows.2'
+Locating current repository...Git repository at 'C:/Users/mak/Desktop/Sidharth Mitra/react-app/.git'
+ OK
+Listing all Git configuration... OK
+Git configuration:
+file:C:/Program Files/Git/etc/gitconfig	diff.astextplain.textconv=astextplain
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.clean=git-lfs clean -- %f
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.smudge=git-lfs smudge -- %f
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.process=git-lfs filter-process
+file:C:/Program Files/Git/etc/gitconfig	filter.lfs.required=true
+file:C:/Program Files/Git/etc/gitconfig	http.sslbackend=schannel
+file:C:/Program Files/Git/etc/gitconfig	core.autocrlf=true
+file:C:/Program Files/Git/etc/gitconfig	core.fscache=true
+file:C:/Program Files/Git/etc/gitconfig	core.symlinks=false
+file:C:/Program Files/Git/etc/gitconfig	pull.rebase=false
+file:C:/Program Files/Git/etc/gitconfig	credential.helper=manager
+file:C:/Program Files/Git/etc/gitconfig	credential.https://dev.azure.com.usehttppath=true
+file:C:/Program Files/Git/etc/gitconfig	init.defaultbranch=master
+file:C:/Users/mak/.gitconfig	user.name=adhyan-QSDSites
+file:C:/Users/mak/.gitconfig	user.email=adhyan@qsdformulations.in
+file:C:/Users/mak/.gitconfig	credential.helper=manager
+file:C:/Users/mak/.gitconfig	credential.helper=
+file:C:/Users/mak/.gitconfig	credential.helper=C:/Program\ Files/Git/mingw64/bin/git-credential-manager.exe
+file:.git/config	core.repositoryformatversion=0
+file:.git/config	core.filemode=false
+file:.git/config	core.bare=false
+file:.git/config	core.logallrefupdates=true
+file:.git/config	core.symlinks=false
+file:.git/config	core.ignorecase=true
+file:.git/config	remote.origin.url=https://github.com/mightyworld-024/React-app.git
+file:.git/config	remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
+file:.git/config	user.name=Sidharth Mitra
+file:.git/config	branch.main.vscode-merge-base=origin/main
+
+
+------------
+Diagnostic: Credential storage
+Skipped: False
+Success: True
+Exception: None
+Log:
+ICredentialStore instance is of type: CredentialStore
+Writing test credential... OK
+Reading test credential... OK
+Deleting test credential... OK
+
+------------
+Diagnostic: Microsoft authentication (AAD/MSA)
+Skipped: False
+Success: True
+Exception: None
+Log:
+Broker is not enabled.
+Flow type is: Auto
+Gathering MSAL token cache data... OK
+CacheDirectory: C:\Users\mak\AppData\Local\.IdentityService
+CacheFileName: msal.cache
+CacheFilePath: C:\Users\mak\AppData\Local\.IdentityService\msal.cache
+Creating cache helper... OK
+Verifying MSAL token cache persistence... OK
+
+------------
+Diagnostic: GitHub API
+Skipped: False
+Success: True
+Exception: None
+Log:
+Using 'https://github.com/' as API target.
+Querying '/meta' endpoint... OK
+
