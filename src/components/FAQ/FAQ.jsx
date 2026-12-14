@@ -50,7 +50,7 @@ function FAQ() {
           {/* LEFT CELESTIAL ARTWORK */}
           <div className="faq-visual">
             <img
-              src="public\images\astro-mitra-faq-celestial-panel.png"
+              src="\images\astro-mitra-faq-celestial-panel.png"
               alt="Astro Mitra golden zodiac wheel with Om symbol"
               className="faq-visual-image"
             />
