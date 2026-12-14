@@ -713,3 +713,178 @@
     transition: none !important;
   }
 }
+
+
+/* =====================================================
+   ASTRO MITRA ABOUT — REFINED MOBILE LAYOUT
+   Portrait visible + complete content card
+   Desktop and tablet styles above remain unchanged.
+===================================================== */
+
+@media (max-width: 600px) {
+  .about-section {
+    width: 100%;
+    min-height: 760px;
+    height: auto;
+    padding: 30px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: #050817;
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(5, 8, 23, 0) 0%,
+        rgba(5, 8, 23, 0.02) 25%,
+        rgba(5, 8, 23, 0.12) 43%,
+        rgba(5, 8, 23, 0.38) 65%,
+        rgba(5, 8, 23, 0.48) 100%
+      ),
+      url("/images/Devotional%20Zodiac%20Temple%20Portrait.png");
+    background-repeat: no-repeat;
+    background-size: auto 100%;
+    background-position: left center;
+    background-attachment: scroll;
+  }
+
+  .about-content {
+    width: 55%;
+    max-width: 270px;
+    margin: 0 0 0 auto;
+    padding: 20px 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: rgba(8, 14, 33, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 15px;
+    backdrop-filter: blur(7px) saturate(125%);
+    -webkit-backdrop-filter: blur(7px) saturate(125%);
+    box-shadow:
+      0 8px 30px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  .about-eyebrow {
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    gap: 5px;
+  }
+
+  .about-eyebrow::before,
+  .about-eyebrow::after {
+    width: 14px;
+  }
+
+  .about-content h2 {
+    font-size: clamp(21px, 5.5vw, 26px);
+    line-height: 1.35;
+    margin-bottom: 13px;
+  }
+
+  .about-content h2::after {
+    width: 55px;
+    height: 2px;
+    margin-top: 8px;
+  }
+
+  .about-description {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 15px;
+    font-size: 10px;
+    line-height: 1.85;
+    color: #f4edf5;
+    text-align: center;
+  }
+
+  .about-highlights {
+    width: 100%;
+    max-width: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+
+  .about-highlight {
+    width: 100%;
+    min-height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+    padding: 6px 7px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 215, 140, 0.23);
+    border-radius: 7px;
+    font-size: 9px;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  .about-check {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    font-size: 10px;
+  }
+
+  .about-btn {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px 6px;
+    gap: 7px;
+    font-size: 10px;
+    border-radius: 8px;
+  }
+
+  .about-btn span {
+    font-size: 16px;
+  }
+
+  .about-btn:hover {
+    transform: none;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  .about-section {
+    min-height: 700px;
+    padding: 22px 7px;
+    background-position: left center;
+  }
+
+  .about-content {
+    width: 57%;
+    padding: 16px 7px;
+  }
+
+  .about-content h2 {
+    font-size: 20px;
+  }
+
+  .about-description {
+    font-size: 9px;
+    line-height: 1.75;
+  }
+
+  .about-highlight {
+    min-height: 35px;
+    font-size: 8px;
+    padding: 5px;
+  }
+
+  .about-btn {
+    font-size: 9px;
+    padding: 10px 5px;
+  }
+}
