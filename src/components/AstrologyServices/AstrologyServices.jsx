@@ -1,11 +1,9 @@
 
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import "./AstrologyServices.css";
 
-// WhatsApp Business Number
-const WHATSAPP_NUMBER = "918053017614";
-
-// ALL 9 ASTROLOGY SERVICES
+// ALL 8 ACTIVE ASTROLOGY SERVICES
 const services = [
   {
     number: "01",
@@ -13,6 +11,7 @@ const services = [
     subtitle: "Birth Kundli Analysis",
     image: "/images/astrology-services/01-kundli-analysis.png",
     className: "gold",
+    sectionId: "kundli-analysis",
   },
   {
     number: "02",
@@ -20,6 +19,7 @@ const services = [
     subtitle: "Marriage & Kundli Matching",
     image: "/images/astrology-services/02-marriage-kundli-matching.png",
     className: "red",
+    sectionId: "marriage-matching",
   },
   {
     number: "03",
@@ -27,6 +27,7 @@ const services = [
     subtitle: "Career & Business",
     image: "/images/astrology-services/03-career-business.png",
     className: "blue",
+    sectionId: "career-business",
   },
   {
     number: "04",
@@ -34,6 +35,7 @@ const services = [
     subtitle: "Wealth & Finance",
     image: "/images/astrology-services/04-wealth-finance.png",
     className: "green",
+    sectionId: "wealth-finance",
   },
   {
     number: "05",
@@ -41,6 +43,7 @@ const services = [
     subtitle: "Planetary Remedies",
     image: "/images/astrology-services/05-planetary-remedies.png",
     className: "orange",
+    sectionId: "planetary-remedies",
   },
   {
     number: "06",
@@ -48,14 +51,8 @@ const services = [
     subtitle: "Dasha & Transit Analysis",
     image: "/images/astrology-services/06-dasha-transit-analysis.png",
     className: "purple",
+    sectionId: "dasha-transit",
   },
-  // {
-  //   number: "07",
-  //   title: "प्रश्न कुंडली",
-  //   subtitle: "Prashna Kundli",
-  //   image: "/images/astrology-services/07-prashna-kundli.png",
-  //   className: "navy",
-  // },
   {
     number: "08",
     title: "रत्न परामर्श",
@@ -63,6 +60,7 @@ const services = [
     category: "Teal",
     image: "/images/astrology-services/08-gemstone-consultation.png",
     className: "teal",
+    sectionId: "gemstone-consultation",
   },
   {
     number: "09",
@@ -71,19 +69,16 @@ const services = [
     category: "Pink",
     image: "/images/astrology-services/09-health-consultation.png",
     className: "pink",
+    sectionId: "health-consultation",
   },
 ];
 
 function AstrologyServices() {
-
-  const whatsappLink = (service) => {
-    const message = `Namaste, mujhe ${service.title} (${service.subtitle}) ke baare mein jaankari chahiye. Main is service ke liye consultation lena chahta hoon.`;
-
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  };
-
   return (
-    <section className="astro-services-section" id="astrology-services">
+    <section
+      className="astro-services-section"
+      id="astrology-services"
+    >
 
       {/* SECTION HEADER */}
       <div className="astro-services-header">
@@ -104,7 +99,7 @@ function AstrologyServices() {
 
         <div className="astro-services-count">
           <span className="count-dot"></span>
-          09 EXPERT SERVICES
+          08 EXPERT SERVICES
         </div>
 
       </div>
@@ -114,13 +109,11 @@ function AstrologyServices() {
 
         {services.map((service) => (
 
-          <a
-            href={whatsappLink(service)}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to={`/services#${service.sectionId}`}
             className={`astro-service-card ${service.className}`}
             key={service.number}
-            aria-label={`Enquire about ${service.subtitle} on WhatsApp`}
+            aria-label={`Explore ${service.subtitle}`}
           >
 
             {/* IMAGE */}
@@ -167,7 +160,7 @@ function AstrologyServices() {
 
             </div>
 
-          </a>
+          </Link>
 
         ))}
 
