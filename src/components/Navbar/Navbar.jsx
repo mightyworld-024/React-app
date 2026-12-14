@@ -19,7 +19,7 @@ function Navbar() {
 
       {/* Logo */}
       <a href="#home" className="navbar-logo">
-        <img src="public\logo.png" alt="Astro Mitra Logo" />
+        <img src="\logo.png" alt="Astro Mitra Logo" />
       </a>
 
       {/* Navigation Links */}
